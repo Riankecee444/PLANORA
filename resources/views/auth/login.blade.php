@@ -1,10 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Masuk - PLANORA</title>
+
+    <!-- FONT LOGO PLANORA -->
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,800&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -74,16 +76,23 @@
             bottom: -80px;
         }
 
+        /* LOGO PLANORA */
         .logo {
+            font-family: 'Bodoni Moda', serif;
             font-size: 27px;
             font-weight: 800;
-            letter-spacing: 1px;
+            font-style: italic;
+            letter-spacing: -1.5px;
             position: relative;
             z-index: 1;
+            color: #ffffff;
         }
 
         .logo span {
-            color: #a99eff;
+            font-family: 'Bodoni Moda', serif;
+            font-style: italic;
+            font-weight: 800;
+            color: #ffffff;
         }
 
         .brand-content {

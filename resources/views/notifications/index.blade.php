@@ -17,10 +17,10 @@
         body {
             min-height: 100vh;
             background:
-                radial-gradient(circle at 10% 5%, rgba(126,105,235,.13), transparent 30%),
-                radial-gradient(circle at 90% 15%, rgba(75,145,235,.12), transparent 28%),
-                linear-gradient(135deg, #f4f5ff, #eef1fb, #f8f9ff);
-            color: #292742;
+                radial-gradient(circle at 5% 0%, rgba(130,113,224,.14), transparent 30%),
+                radial-gradient(circle at 95% 5%, rgba(91,143,226,.13), transparent 28%),
+                linear-gradient(135deg, #f0efff, #f7f7ff 52%, #edf3ff);
+            color: #292747;
         }
 
         .container {
@@ -39,23 +39,48 @@
             flex-wrap: wrap;
         }
 
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #6658c9, #526fd0);
+            color: white;
+            box-shadow: 0 7px 18px rgba(91,82,190,.20);
+            flex-shrink: 0;
+        }
+
+        .header-icon svg {
+            width: 27px;
+            height: 27px;
+        }
+
         .header-label {
             display: inline-block;
-            padding: 7px 13px;
+            padding: 6px 12px;
             border-radius: 20px;
             background: #eeebff;
             color: #6b5bd2;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 800;
             letter-spacing: .7px;
-            margin-bottom: 12px;
+            margin-bottom: 7px;
         }
 
         .header h1 {
-            font-size: 30px;
+            font-size: 27px;
             font-weight: 800;
-            letter-spacing: -.7px;
-            margin-bottom: 8px;
+            letter-spacing: -.5px;
+            margin-bottom: 5px;
+            color: #302b61;
         }
 
         .header p {
@@ -65,13 +90,16 @@
         }
 
         .back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             text-decoration: none;
             color: #655bc8;
             font-weight: 700;
-            font-size: 13px;
+            font-size: 12px;
             padding: 12px 17px;
-            border-radius: 12px;
-            background: rgba(255,255,255,.85);
+            border-radius: 11px;
+            background: rgba(255,255,255,.9);
             border: 1px solid #e6e3fa;
             transition: .2s;
         }
@@ -79,6 +107,11 @@
         .back:hover {
             background: #eeeaff;
             transform: translateY(-2px);
+        }
+
+        .back svg {
+            width: 16px;
+            height: 16px;
         }
 
         /* SUMMARY */
@@ -90,16 +123,18 @@
         }
 
         .summary-card {
-            position: relative;
-            overflow: hidden;
-            background: rgba(255,255,255,.85);
+            background: rgba(255,255,255,.92);
             padding: 25px;
-            border-radius: 19px;
-            border: 1px solid rgba(224,222,245,.9);
-            box-shadow: 0 10px 30px rgba(64,58,130,.06);
-            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 1px solid #e5e2f5;
+            box-shadow: 0 8px 25px rgba(65,57,130,.055);
+            transition: .2s;
         }
 
+        .summary-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(65,57,130,.09);
+        }
 
         .summary-top {
             display: flex;
@@ -115,18 +150,23 @@
         }
 
         .summary-icon {
-            width: 42px;
-            height: 42px;
+            width: 43px;
+            height: 43px;
             border-radius: 13px;
             display: flex;
             align-items: center;
             justify-content: center;
             background: linear-gradient(135deg, #eeeaff, #e8f1ff);
-            font-size: 20px;
+            color: #6659bb;
+        }
+
+        .summary-icon svg {
+            width: 22px;
+            height: 22px;
         }
 
         .summary-card h2 {
-            background: linear-gradient(110deg, #7865e8, #438be9);
+            background: linear-gradient(110deg, #6658c9, #526fd0);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
@@ -137,12 +177,11 @@
 
         /* NOTIFICATION BOX */
         .notification-box {
-            background: rgba(255,255,255,.85);
-            border: 1px solid rgba(224,222,245,.9);
-            border-radius: 20px;
+            background: rgba(255,255,255,.94);
+            border: 1px solid #e5e2f5;
+            border-radius: 17px;
             padding: 27px;
-            box-shadow: 0 10px 30px rgba(64,58,130,.055);
-            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 25px rgba(65,57,130,.055);
         }
 
         .box-header {
@@ -161,21 +200,29 @@
         }
 
         .read-all {
-            background: linear-gradient(120deg, #7865e8, #518de9);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(120deg, #6658c9, #526fd0);
             color: white;
             border: none;
-            border-radius: 11px;
-            padding: 12px 17px;
+            border-radius: 10px;
+            padding: 11px 15px;
             cursor: pointer;
             font-weight: 700;
-            font-size: 12px;
+            font-size: 11px;
             box-shadow: 0 5px 13px rgba(100,87,210,.2);
             transition: .2s;
         }
 
         .read-all:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 18px rgba(100,87,210,.28);
+            box-shadow: 0 8px 18px rgba(100,87,210,.25);
+        }
+
+        .read-all svg {
+            width: 15px;
+            height: 15px;
         }
 
         /* NOTIFICATION ITEM */
@@ -185,7 +232,7 @@
             gap: 16px;
             padding: 21px 15px;
             border-bottom: 1px solid #efedf8;
-            border-radius: 13px;
+            border-radius: 12px;
             transition: .2s;
         }
 
@@ -208,19 +255,24 @@
             width: 46px;
             height: 46px;
             border-radius: 14px;
-            background: linear-gradient(135deg, #7865e8, #518de9);
+            background: linear-gradient(135deg, #6658c9, #526fd0);
             color: white;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 21px;
             flex-shrink: 0;
             box-shadow: 0 5px 12px rgba(100,87,210,.17);
         }
 
+        .notif-icon svg {
+            width: 23px;
+            height: 23px;
+            stroke-width: 1.8;
+        }
+
         .notification:not(.unread) .notif-icon {
             background: linear-gradient(135deg, #eeeaff, #e8f1ff);
-            color: #7163d2;
+            color: #6659bb;
             box-shadow: none;
         }
 
@@ -253,7 +305,7 @@
         }
 
         .notif-content p {
-            color: #85859b;
+            color: #777995;
             font-size: 13px;
             line-height: 1.7;
             overflow-wrap: anywhere;
@@ -301,12 +353,17 @@
             width: 70px;
             height: 70px;
             margin: 0 auto 17px;
-            border-radius: 22px;
+            border-radius: 21px;
             background: linear-gradient(135deg, #eeeaff, #e8f1ff);
+            color: #6659bb;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 30px;
+        }
+
+        .empty-icon svg {
+            width: 34px;
+            height: 34px;
         }
 
         .empty h3 {
@@ -323,7 +380,7 @@
         .footer {
             text-align: center;
             margin-top: 30px;
-            color: #a0a0b1;
+            color: #9290aa;
             font-size: 11px;
         }
 
@@ -337,12 +394,21 @@
                 margin-bottom: 27px;
             }
 
+            .header-left {
+                gap: 11px;
+            }
+
+            .header-icon {
+                width: 46px;
+                height: 46px;
+            }
+
             .header h1 {
-                font-size: 25px;
+                font-size: 23px;
             }
 
             .header p {
-                font-size: 12px;
+                font-size: 11px;
             }
 
             .summary {
@@ -374,7 +440,11 @@
             .notif-icon {
                 width: 39px;
                 height: 39px;
-                font-size: 18px;
+            }
+
+            .notif-icon svg {
+                width: 20px;
+                height: 20px;
             }
 
             .notif-content h3 {
@@ -404,14 +474,29 @@
 
     <!-- HEADER -->
     <div class="header">
-        <div>
-            <h1>Notifikasi 🔔</h1>
-            <p>Semua informasi dan pengingat aktivitas PLANORA.</p>
+
+        <div class="header-left">
+
+            <div class="header-icon">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                    <path d="M10 21h4"></path>
+                </svg>
+            </div>
+
+            <div>
+                <h1>Notifikasi</h1>
+                <p>Semua informasi dan pengingat aktivitas PLANORA.</p>
+            </div>
+
         </div>
 
-        <a href="{{ route('dashboard') }}" class="back">
-            Kembali ke Dashboard
-        </a>
+<a href="{{ route('dashboard') }}" class="back">
+    Kembali ke Dashboard
+</a>
+
     </div>
 
     <!-- SUMMARY -->
@@ -419,8 +504,18 @@
 
         <div class="summary-card">
             <div class="summary-top">
+
                 <span>Total Notifikasi</span>
-                <div class="summary-icon">🔔</div>
+
+                <div class="summary-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                        <path d="M10 21h4"></path>
+                    </svg>
+                </div>
+
             </div>
 
             <h2>{{ $notifications->count() }}</h2>
@@ -428,8 +523,18 @@
 
         <div class="summary-card">
             <div class="summary-top">
+
                 <span>Belum Dibaca</span>
-                <div class="summary-icon">📩</div>
+
+                <div class="summary-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+                        <path d="m3 7 9 6 9-6"></path>
+                    </svg>
+                </div>
+
             </div>
 
             <h2>{{ $unreadCount }}</h2>
@@ -441,14 +546,25 @@
     <div class="notification-box">
 
         <div class="box-header">
+
             <h2>Semua Notifikasi</h2>
 
             @if($unreadCount > 0)
                 <form action="{{ route('notifications.readAll') }}" method="POST">
                     @csrf
                     @method('PATCH')
+
+                    <button type="submit" class="read-all">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="m5 12 4 4L19 6"></path>
+                        </svg>
+                        Tandai Semua Dibaca
+                    </button>
                 </form>
             @endif
+
         </div>
 
         @forelse($notifications as $notification)
@@ -456,12 +572,20 @@
             <div class="notification {{ $notification->read_at ? '' : 'unread' }}">
 
                 <div class="notif-icon">
-                    🔔
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                        <path d="M10 21h4"></path>
+                    </svg>
+
                 </div>
 
                 <div class="notif-content">
 
                     <div class="notif-title-row">
+
                         <h3>
                             {{ $notification->data['title'] ?? 'Notifikasi PLANORA' }}
                         </h3>
@@ -469,6 +593,7 @@
                         @if(!$notification->read_at)
                             <span class="unread-label">BARU</span>
                         @endif
+
                     </div>
 
                     <p>
@@ -484,6 +609,7 @@
                     <div class="notif-actions">
 
                         @if(!empty($notification->data['url']))
+
                             <a
                                 href="{{ $notification->data['url'] }}"
                                 class="detail-link"
@@ -507,9 +633,11 @@
                                     value="{{ $notification->data['url'] }}"
                                 >
                             </form>
+
                         @endif
 
                         @if(!$notification->read_at)
+
                             <form action="{{ route('notifications.read', $notification->id) }}" method="POST">
                                 @csrf
                                 @method('PATCH')
@@ -518,6 +646,7 @@
                                     ✓ Tandai sudah dibaca
                                 </button>
                             </form>
+
                         @endif
 
                     </div>
@@ -529,9 +658,20 @@
         @empty
 
             <div class="empty">
-                <div class="empty-icon">🔔</div>
+
+                <div class="empty-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                        <path d="M10 21h4"></path>
+                    </svg>
+                </div>
+
                 <h3>Belum Ada Notifikasi</h3>
+
                 <p>Notifikasi aktivitas kamu akan muncul di sini.</p>
+
             </div>
 
         @endforelse

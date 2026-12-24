@@ -11,6 +11,38 @@
         </div>
     </x-slot>
 
+    <style>
+.task-check {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border: 3px solid #77758f !important;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(102, 88, 201, 0.12);
+}
+
+        .task-check.done {
+            background: #6658c9;
+            border-color: #6658c9;
+            color: white;
+        }
+
+        .task-check.done::after {
+            content: "";
+            width: 5px;
+            height: 10px;
+            border-right: 2px solid white;
+            border-bottom: 2px solid white;
+            transform: rotate(45deg);
+            margin-top: -3px;
+        }
+        
+    </style>
+
     <div class="py-10 bg-gray-50 min-h-screen">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -70,40 +102,55 @@
                         </a>
                     </div>
 
-                    <div class="border-b py-4">
-                        <h4 class="font-semibold text-gray-800">
-                            Menyelesaikan Laporan Proyek
-                        </h4>
-                        <p class="text-sm text-gray-500 mt-1">
-                            Tenggat: 20 Desember 2026
-                        </p>
-                        <span class="text-xs text-blue-600">
-                            Sedang Dikerjakan
-                        </span>
+                    <!-- Tugas 1 -->
+                    <div class="border-b py-4 flex items-center gap-4">
+                        <span class="task-check"></span>
+
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800">
+                                Menyelesaikan Laporan Proyek
+                            </h4>
+                            <p class="text-sm text-gray-500 mt-1">
+                                Tenggat: 20 Desember 2026
+                            </p>
+                            <span class="text-xs text-blue-600">
+                                Sedang Dikerjakan
+                            </span>
+                        </div>
                     </div>
 
-                    <div class="border-b py-4">
-                        <h4 class="font-semibold text-gray-800">
-                            Rapat Tim Mingguan
-                        </h4>
-                        <p class="text-sm text-gray-500 mt-1">
-                            Tenggat: 21 Desember 2026
-                        </p>
-                        <span class="text-xs text-yellow-600">
-                            Belum Dimulai
-                        </span>
+                    <!-- Tugas 2 -->
+                    <div class="border-b py-4 flex items-center gap-4">
+                        <span class="task-check"></span>
+
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800">
+                                Rapat Tim Mingguan
+                            </h4>
+                            <p class="text-sm text-gray-500 mt-1">
+                                Tenggat: 21 Desember 2026
+                            </p>
+                            <span class="text-xs text-yellow-600">
+                                Belum Dimulai
+                            </span>
+                        </div>
                     </div>
 
-                    <div class="py-4">
-                        <h4 class="font-semibold text-gray-800">
-                            Meninjau Hasil Pekerjaan
-                        </h4>
-                        <p class="text-sm text-gray-500 mt-1">
-                            Tenggat: 22 Desember 2026
-                        </p>
-                        <span class="text-xs text-green-600">
-                            Selesai
-                        </span>
+                    <!-- Tugas 3 -->
+                    <div class="py-4 flex items-center gap-4">
+                        <span class="task-check done"></span>
+
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800">
+                                Meninjau Hasil Pekerjaan
+                            </h4>
+                            <p class="text-sm text-gray-500 mt-1">
+                                Tenggat: 22 Desember 2026
+                            </p>
+                            <span class="text-xs text-green-600">
+                                Selesai
+                            </span>
+                        </div>
                     </div>
 
                 </div>

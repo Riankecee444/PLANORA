@@ -1,10 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pencarian - PLANORA</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,800&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -38,18 +39,22 @@
             gap: 15px;
         }
 
+        /* LOGO PLANORA - SAMA SEPERTI DASHBOARD */
         .logo {
-            font-size: 29px;
-            font-weight: 850;
+            font-family: 'Bodoni Moda', serif;
+            font-size: 30px;
+            font-weight: 800;
+            font-style: italic;
             letter-spacing: -1.5px;
+            line-height: 1.2;
             color: #292742;
         }
 
         .logo span {
-            background: linear-gradient(110deg, #7865e8, #438be9);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            font-family: 'Bodoni Moda', serif;
+            font-style: italic;
+            font-weight: 800;
+            color: #292742;
         }
 
         .back {
@@ -86,12 +91,14 @@
             margin-bottom: 15px;
         }
 
-        .intro h1 {
-            font-size: 32px;
-            font-weight: 800;
-            letter-spacing: -.8px;
-            margin-bottom: 10px;
-        }
+.intro h1 {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: normal;
+    color: #263247;
+    margin-bottom: 10px;
+}
 
         .intro p {
             color: #85869d;
@@ -181,14 +188,17 @@
             backdrop-filter: blur(10px);
         }
 
-        .section h2 {
-            font-size: 17px;
-            font-weight: 800;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+.section h2 {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: normal;
+    color: #263247;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
 
         .section-count {
             background: #efedff;
@@ -327,6 +337,12 @@
                 padding: 16px 13px;
             }
         }
+        .heading-search-icon {
+    color: #8175d9;
+    font-size: 32px;
+    font-weight: 400;
+    margin-left: 5px;
+}
     </style>
 </head>
 
@@ -345,7 +361,7 @@
 
     <!-- INTRO -->
     <section class="intro">
-        <h1>Pencarian Global 🔎</h1>
+    <h1>Pencarian Global <span class="heading-search-icon">⌕</span></h1>
         <p>Temukan tugas dan proyek kamu dengan lebih cepat dan mudah.</p>
     </section>
 

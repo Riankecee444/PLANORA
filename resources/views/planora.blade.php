@@ -4,19 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PLANORA - Dasbor</title>
+    <title>PLANORA - Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;0,6..96,700;1,6..96,700;1,6..96,800&display=swap" rel="stylesheet">
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Arial, sans-serif;
         }
 
         body {
-            background: linear-gradient(135deg, #e8edff 0%, #f5f3ff 50%, #eef6ff 100%);
-            color: #25283b;
+            background: #f2f2ff;
+            color: #29294b;
         }
 
         .layout {
@@ -27,110 +29,116 @@
         /* SIDEBAR */
         .sidebar {
             width: 250px;
-            background: linear-gradient(180deg, #25245f 0%, #423b91 55%, #6255c8 100%);
-            padding: 28px 20px;
-            border-right: none;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #202044 0%, #35336f 55%, #514a9c 100%);
+            padding: 30px 20px;
             flex-shrink: 0;
+            box-shadow: 5px 0 25px rgba(38, 35, 91, .10);
         }
 
-        .logo {
-            font-size: 25px;
-            font-weight: bold;
-            color: #ffffff;
-            margin-bottom: 45px;
-        }
+        /* LOGO PLANORA */
+.logo {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 30px;
+    font-weight: 800;
+    font-style: italic;
+    color: #ffffff;
+    margin-bottom: 48px;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+}
 
-        .logo span {
-            color: #c9c5ff;
-        }
+.logo span {
+    font-family: inherit;
+    font-style: inherit;
+    font-weight: inherit;
+    color: #ffffff;
+}
 
         .menu-title {
-            font-size: 11px;
-            color: #c3c1e8;
-            margin: 25px 0 12px;
-            font-weight: bold;
-            letter-spacing: 1px;
+            font-size: 10px;
+            color: #aaa8d5;
+            margin: 25px 0 13px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
         }
 
         .menu a {
-            display: block;
+            display: flex;
+            align-items: center;
             text-decoration: none;
-            color: #e0def7;
+            color: #e3e1fa;
             padding: 13px 15px;
             border-radius: 10px;
             margin-bottom: 7px;
-            font-size: 14px;
-            background: transparent;
-            transition: .25s;
+            font-size: 13px;
+            transition: .2s ease;
         }
 
-        /* MENU AKTIF TIDAK DIBERI WARNA PERMANEN */
+        .menu a:hover {
+            background: rgba(255,255,255,.19);
+            color: #ffffff;
+            transform: translateX(3px);
+        }
+
         .menu a.active {
             background: transparent;
-            color: #e0def7;
-            font-weight: normal;
-            box-shadow: none;
+            color: #e3e1fa;
+            font-weight: 400;
         }
 
-        /* WARNA HANYA MUNCUL SAAT MOUSE DIARAHKAN */
-        .menu a:hover {
-            background: rgba(255,255,255,.18);
+        .menu a.active:hover {
+            background: rgba(255,255,255,.19);
             color: #ffffff;
-            transform: translateX(4px);
+            transform: translateX(3px);
         }
 
-        /* AREA KONTEN */
+        /* MAIN */
         .main {
             flex: 1;
-            padding: 30px 40px;
             min-width: 0;
+            padding: 30px 38px;
             background:
-                radial-gradient(circle at 10% 0%, rgba(126, 117, 235, .13), transparent 28%),
-                radial-gradient(circle at 95% 10%, rgba(102, 174, 235, .13), transparent 25%),
-                linear-gradient(135deg, #eef2ff 0%, #f8f7ff 55%, #edf5ff 100%);
+                radial-gradient(circle at 5% 0%, rgba(130, 113, 224, .13), transparent 30%),
+                radial-gradient(circle at 95% 5%, rgba(91, 143, 226, .13), transparent 28%),
+                linear-gradient(135deg, #f0efff 0%, #f7f7ff 52%, #edf3ff 100%);
         }
 
         .topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 35px;
-            gap: 15px;
+            gap: 18px;
+            margin-bottom: 30px;
         }
 
         .topbar h2 {
             font-size: 23px;
+            color: #29294b;
+            font-weight: 650;
         }
 
         .topbar-right {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
         }
 
-        .profile {
-            background: white;
-            padding: 11px 16px;
-            border-radius: 12px;
-            font-size: 13px;
-            box-shadow: 0 5px 18px rgba(65,60,130,.07);
-            border: 1px solid rgba(220,220,245,.8);
-        }
-
+        /* SEARCH */
         .global-search {
             display: flex;
             align-items: center;
-            background: white;
-            border: 1px solid #e7e7f5;
-            border-radius: 12px;
-            padding: 0 12px;
             height: 43px;
-            box-shadow: 0 5px 18px rgba(65,60,130,.05);
+            padding: 0 13px;
+            background: rgba(255,255,255,.96);
+            border: 1px solid #e4e2f5;
+            border-radius: 9px;
+            box-shadow: 0 4px 15px rgba(65, 57, 130, .055);
         }
 
         .global-search:focus-within {
-            border-color: #635bdb;
-            box-shadow: 0 0 0 3px rgba(99,91,219,.10);
+            border-color: #8276d9;
+            box-shadow: 0 0 0 3px rgba(112, 99, 204, .11);
         }
 
         .global-search input {
@@ -138,16 +146,35 @@
             border: none;
             outline: none;
             font-size: 12px;
+            color: #344156;
             background: transparent;
         }
 
-        .global-search button {
-            border: none;
-            background: none;
-            cursor: pointer;
-            font-size: 18px;
+        .global-search input::placeholder {
+            color: #929bad;
         }
 
+        .global-search button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            background: transparent;
+            color: #6659bb;
+            cursor: pointer;
+            padding: 3px;
+        }
+
+        .global-search svg,
+        .notification-link svg,
+        .profile svg {
+            width: 19px;
+            height: 19px;
+            stroke-width: 1.8;
+            flex-shrink: 0;
+        }
+
+        /* NOTIFICATION */
         .notification-link {
             position: relative;
             width: 43px;
@@ -155,177 +182,177 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: white;
-            border: 1px solid #e7e7f5;
-            border-radius: 12px;
+            color: #6659bb;
+            background: rgba(255,255,255,.96);
+            border: 1px solid #e4e2f5;
+            border-radius: 9px;
             text-decoration: none;
-            font-size: 21px;
-            flex-shrink: 0;
-            box-shadow: 0 5px 18px rgba(65,60,130,.05);
+            transition: .2s;
+            box-shadow: 0 4px 15px rgba(65, 57, 130, .055);
+        }
+
+        .notification-link:hover,
+        .profile:hover {
+            border-color: #b9b0ec;
+            box-shadow: 0 4px 12px rgba(31,45,67,.08);
+            transform: translateY(-2px);
         }
 
         .notification-badge {
             position: absolute;
             top: -6px;
             right: -6px;
-            min-width: 19px;
-            height: 19px;
-            padding: 0 5px;
-            background: #e74c3c;
-            color: white;
-            border-radius: 20px;
-            font-size: 10px;
-            font-weight: bold;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 4px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 2px solid #f5f6fa;
+            background: #c96f6f;
+            color: #ffffff;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            border: 2px solid #f4f6fa;
         }
 
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            height: 43px;
+            padding: 0 15px;
+            color: #39375f;
+            background: rgba(255,255,255,.96);
+            border: 1px solid #e4e2f5;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: .2s;
+            box-shadow: 0 4px 15px rgba(65, 57, 130, .055);
+        }
+
+        /* WELCOME */
         .welcome {
-            margin-bottom: 28px;
-            padding: 25px 27px;
-            border-radius: 18px;
-            background: linear-gradient(120deg, rgba(255,255,255,.94), rgba(239,239,255,.88), rgba(235,245,255,.9));
-            border: 1px solid rgba(215,215,245,.85);
-            box-shadow: 0 8px 25px rgba(65,60,130,.06);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .welcome::after {
-            content: "";
-            position: absolute;
-            width: 150px;
-            height: 150px;
-            right: -35px;
-            top: -65px;
-            border-radius: 50%;
-            background: rgba(135,125,235,.10);
+            margin-bottom: 25px;
+            padding: 27px;
+            border-radius: 13px;
+            background: linear-gradient(115deg, #ffffff 0%, #f3f0ff 55%, #edf3ff 100%);
+            border: 1px solid #e3e0f6;
+            box-shadow: 0 8px 25px rgba(65, 57, 130, .065);
         }
 
         .welcome h1 {
-            font-size: 27px;
-            margin-bottom: 9px;
-            position: relative;
-            z-index: 1;
+            font-size: 25px;
+            color: #263247;
+            margin-bottom: 8px;
         }
 
         .welcome p {
-            color: #9294a5;
-            font-size: 14px;
-            position: relative;
-            z-index: 1;
+            color: #777995;
+            font-size: 13px;
         }
 
-        /* KARTU STATISTIK */
+        /* STATISTICS */
         .stats {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
-            margin-bottom: 25px;
+            gap: 16px;
+            margin-bottom: 24px;
         }
 
         .stat-card {
-            background: linear-gradient(145deg, #ffffff, #f5f6ff);
-            padding: 22px;
-            border-radius: 15px;
-            border: 1px solid rgba(210,211,240,.8);
-            box-shadow: 0 8px 24px rgba(76,77,130,.07);
-            transition: .25s ease;
+            padding: 21px;
+            background: #ffffff;
+            border: 1px solid #e5e2f5;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(65, 57, 130, .055);
+            transition: .2s;
         }
 
-        .stat-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 13px 28px rgba(76,77,130,.12);
-        }
-
-        .stat-card:nth-child(2) {
-            background: linear-gradient(145deg, #ffffff, #effaf5);
-        }
-
-        .stat-card:nth-child(3) {
-            background: linear-gradient(145deg, #ffffff, #eff6ff);
-        }
-
-        .stat-card:nth-child(4) {
-            background: linear-gradient(145deg, #ffffff, #fff4f1);
+        .stat-card:hover,
+        .panel:hover,
+        .reminder-card:hover {
+            box-shadow: 0 12px 28px rgba(65, 57, 130, .09);
+            transform: translateY(-2px);
         }
 
         .stat-card p {
-            color: #9294a5;
-            font-size: 13px;
-            margin-bottom: 15px;
+            color: #85839f;
+            font-size: 12px;
+            margin-bottom: 13px;
         }
 
         .stat-card h2 {
             font-size: 28px;
+            color: #34315f;
         }
 
         .stat-card small {
             display: block;
             margin-top: 8px;
-            color: #999bad;
+            color: #85839f;
+            font-size: 11px;
         }
 
         .extra-stat {
-            background: linear-gradient(135deg, #6255d9, #9182ed);
-            color: white;
+            background: linear-gradient(135deg, #6658c9, #526fd0);
             border: none;
-            box-shadow: 0 8px 22px rgba(98,85,217,.23);
+            box-shadow: 0 8px 22px rgba(91, 82, 190, .20);
         }
 
         .extra-stat p,
+        .extra-stat h2,
         .extra-stat small {
-            color: #eeecff;
+            color: #ffffff;
         }
 
-        /* PANEL */
-        .content-grid {
-            display: grid;
-            grid-template-columns: 1.6fr 1fr;
-            gap: 20px;
-        }
-
+        /* PANELS */
         .panel {
-            background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(247,248,255,.96));
-            border-radius: 16px;
-            padding: 24px;
-            border: 1px solid rgba(210,211,240,.8);
-            box-shadow: 0 8px 25px rgba(76,77,130,.07);
+            background: rgba(255,255,255,.96);
+            border: 1px solid #e5e2f5;
+            border-radius: 13px;
+            padding: 23px;
+            box-shadow: 0 7px 23px rgba(65, 57, 130, .055);
             min-width: 0;
-            transition: box-shadow .25s ease;
-        }
-
-        .panel:hover {
-            box-shadow: 0 12px 30px rgba(76,77,130,.10);
+            transition: .2s;
         }
 
         .panel-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 25px;
-            gap: 10px;
+            gap: 12px;
+            margin-bottom: 22px;
         }
 
         .panel-header h3 {
-            font-size: 17px;
+            font-size: 16px;
+            color: #29294b;
         }
 
-        .panel-header a {
-            color: #635bdb;
+        .panel-header a,
+        .all-tasks {
+            color: #6659bb;
             text-decoration: none;
             font-size: 12px;
+            font-weight: 600;
         }
 
-        /* DAFTAR TUGAS */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 20px;
+        }
+
+        /* TASK */
         .task {
             display: flex;
             align-items: center;
             gap: 13px;
-            padding: 17px 0;
-            border-bottom: 1px solid #ececf5;
+            padding: 16px 0;
+            border-bottom: 1px solid #edf0f4;
         }
 
         .task:last-child {
@@ -333,9 +360,13 @@
         }
 
         .task input {
-            width: 17px;
-            height: 17px;
-            accent-color: #635bdb;
+            width: 19px;
+            height: 19px;
+            accent-color: #6658c9;
+            border: 2px solid #6658c9;
+            outline: 1px solid rgba(102, 88, 201, 0.35);
+            outline-offset: 1px;
+            cursor: default;
         }
 
         .task-info {
@@ -344,36 +375,48 @@
         }
 
         .task-info h4 {
-            font-size: 14px;
+            color: #303c50;
+            font-size: 13px;
             margin-bottom: 6px;
             overflow-wrap: anywhere;
         }
 
         .task-info p {
-            color: #a0a1b0;
-            font-size: 12px;
+            color: #8590a2;
+            font-size: 11px;
         }
 
         .priority {
-            font-size: 11px;
             padding: 6px 10px;
             border-radius: 20px;
-            background: #fff0e9;
-            color: #e58b5d;
+            background: #f0edff;
+            color: #6659bb;
+            font-size: 10px;
             white-space: nowrap;
         }
 
         .medium {
-            background: #fff7df;
-            color: #c99c32;
+            background: #edf3ff;
+            color: #5272bd;
         }
 
         .low {
-            background: #e8f8ef;
-            color: #43a879;
+            background: #edf5f1;
+            color: #52866b;
         }
 
-        /* PROGRES */
+        .empty {
+            color: #8792a4;
+            font-size: 12px;
+            padding: 15px 0;
+        }
+
+        .all-tasks {
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        /* PROGRESS */
         .progress-item {
             margin-bottom: 25px;
         }
@@ -381,271 +424,91 @@
         .progress-info {
             display: flex;
             justify-content: space-between;
-            font-size: 13px;
-            margin-bottom: 11px;
+            font-size: 12px;
+            margin-bottom: 10px;
         }
 
         .progress-info span:last-child {
-            color: #999bad;
+            color: #8792a4;
         }
 
-        .progress-bar {
+        .progress-bar,
+        .subtask-bar {
             height: 9px;
-            background: #eeeeF5;
+            background: #eeedf7;
             border-radius: 20px;
             overflow: hidden;
         }
 
-        .progress-fill {
+        .progress-fill,
+        .subtask-fill {
             height: 100%;
-            background: linear-gradient(90deg, #958bf3, #635bdb);
+            background: linear-gradient(90deg, #9184e8, #6256c5);
             border-radius: 20px;
         }
 
         .progress-fill.green {
-            background: linear-gradient(90deg, #83d8b2, #4bb88a);
+            background: linear-gradient(90deg, #8eb9d9, #628bc4);
         }
 
         .progress-fill.orange {
-            background: linear-gradient(90deg, #ffd0a6, #f0a46d);
+            background: linear-gradient(90deg, #b9a7e8, #8975d1);
         }
 
-        .empty {
-            color: #999bad;
-            font-size: 13px;
-            padding: 15px 0;
-        }
-
-        .all-tasks {
-            display: inline-block;
-            margin-top: 15px;
-            color: #635bdb;
-            font-size: 13px;
-            text-decoration: none;
-        }
-
-        /* PENGINGAT */
-        .reminder-section {
-            margin-bottom: 25px;
-        }
-
-        .reminder-section h3 {
-            font-size: 18px;
-            margin-bottom: 15px;
-        }
-
-        .reminder-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-        }
-
-        .reminder-card {
-            background: linear-gradient(145deg, #ffffff, #f7f8ff);
-            border: 1px solid rgba(210,211,240,.8);
-            border-radius: 14px;
-            padding: 18px;
-            min-width: 0;
-            box-shadow: 0 7px 20px rgba(65,60,130,.06);
-            transition: .25s ease;
-        }
-
-        .reminder-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 11px 25px rgba(65,60,130,.10);
-        }
-
-        .reminder-card h4 {
-            font-size: 14px;
-            margin-bottom: 12px;
-        }
-
-        .count {
-            font-size: 25px;
-            font-weight: bold;
-            margin-bottom: 12px;
-        }
-
-        .overdue {
-            border-left: 4px solid #e74c3c;
-        }
-
-        .today {
-            border-left: 4px solid #e5a13c;
-        }
-
-        .tomorrow {
-            border-left: 4px solid #635bdb;
-        }
-
-        .reminder-task {
-            font-size: 12px;
-            color: #77798c;
-            padding: 8px 0;
-            border-top: 1px solid #f0f0f4;
-            overflow-wrap: anywhere;
-        }
-
-        .reminder-empty {
-            font-size: 12px;
-            color: #999bad;
-        }
-
-        .reminder-task a {
-            color: #635bdb;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        /* GRAFIK */
-        .chart-panel {
-            margin-bottom: 25px;
-            background: linear-gradient(145deg, #ffffff, #f5f6ff);
-        }
-
-        .chart-subtitle {
-            color: #999bad;
-            font-size: 12px;
-            margin-top: 6px;
-        }
-
-        .chart {
-            height: 230px;
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-around;
-            gap: 12px;
-            padding: 20px 5px 0;
-            border-bottom: 1px solid #eeeef3;
-        }
-
-        .chart-column {
-            flex: 1;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 8px;
-            min-width: 0;
-        }
-
-        .chart-value {
-            font-size: 11px;
-            color: #77798c;
-            font-weight: bold;
-        }
-
-        .chart-bar {
-            width: min(42px, 75%);
-            min-height: 4px;
-            background: linear-gradient(180deg, #958bf3, #635bdb);
-            border-radius: 8px 8px 0 0;
-            transition: height .3s;
-        }
-
-        .chart-day {
-            font-size: 11px;
-            color: #999bad;
-            padding: 10px 0;
-        }
-
-        .chart-legend {
-            font-size: 12px;
-            color: #77798c;
-            margin-top: 15px;
-        }
-
-        .completion-info {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            margin-top: 20px;
-            padding: 16px;
-            background: linear-gradient(135deg, #f0efff, #edf4ff);
-            border: 1px solid #e5e3ff;
-            border-radius: 13px;
-        }
-
-        .completion-info span {
-            font-size: 12px;
-            color: #77798c;
-        }
-
-        .completion-info strong {
-            color: #635bdb;
-            font-size: 18px;
-        }
-
-        /* SUBTUGAS */
+        /* SUBTASK */
         .subtask-panel {
-            margin-bottom: 25px;
-            background: linear-gradient(135deg, #ffffff, #f3f2ff 65%, #f0f6ff);
+            margin-bottom: 24px;
+            background: linear-gradient(120deg, #ffffff, #f5f2ff 60%, #eff4ff);
         }
 
         .subtask-stats {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-            margin-bottom: 23px;
+            gap: 13px;
+            margin-bottom: 22px;
         }
 
         .subtask-stat {
-            padding: 17px;
-            background: linear-gradient(135deg, #f0efff, #f8f7ff);
-            border: 1px solid #e8e5ff;
-            border-radius: 12px;
+            padding: 16px;
+            background: #f4f1ff;
+            border: 1px solid #e6e1fa;
+            border-radius: 10px;
         }
 
         .subtask-stat:nth-child(2) {
-            background: linear-gradient(135deg, #effaf5, #f7fffb);
-            border-color: #dff3e9;
+            background: #f0f3ff;
         }
 
         .subtask-stat:nth-child(3) {
-            background: linear-gradient(135deg, #eef5ff, #f8faff);
-            border-color: #e0eaff;
+            background: #edf3ff;
         }
 
         .subtask-stat span {
             display: block;
-            color: #9294a5;
-            font-size: 12px;
+            color: #7d899d;
+            font-size: 11px;
             margin-bottom: 8px;
         }
 
         .subtask-stat strong {
-            font-size: 23px;
-            color: #635bdb;
+            font-size: 22px;
+            color: #6659bb;
         }
 
         .subtask-progress-title {
             display: flex;
             justify-content: space-between;
-            font-size: 13px;
+            font-size: 12px;
             margin-bottom: 10px;
         }
 
         .subtask-progress-title span:last-child {
-            color: #635bdb;
-            font-weight: bold;
-        }
-
-        .subtask-bar {
-            height: 12px;
-            background: #eeeeF5;
-            border-radius: 20px;
-            overflow: hidden;
-        }
-
-        .subtask-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #7668d8, #a094f5);
-            border-radius: 20px;
+            color: #6659bb;
+            font-weight: 700;
         }
 
         .task-subtask-progress {
-            margin-top: 10px;
+            margin-top: 9px;
             max-width: 250px;
         }
 
@@ -656,12 +519,88 @@
         .task-subtask-progress small {
             display: block;
             margin-top: 5px;
-            color: #999bad;
+            color: #929bad;
             font-size: 10px;
         }
 
+        .subtask-fill {
+            background: linear-gradient(90deg, #6658c9, #7d91df);
+        }
+
+        /* REMINDERS */
+        .reminder-section {
+            margin-bottom: 24px;
+        }
+
+        .reminder-section h3 {
+            font-size: 16px;
+            color: #29294b;
+            margin-bottom: 14px;
+        }
+
+        .reminder-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .reminder-card {
+            background: #ffffff;
+            border: 1px solid #e5e2f5;
+            border-left: 4px solid #7568cb;
+            border-radius: 11px;
+            padding: 17px;
+            box-shadow: 0 5px 18px rgba(65, 57, 130, .05);
+            min-width: 0;
+            transition: .2s;
+        }
+
+        .reminder-card.overdue {
+            border-left-color: #c97883;
+        }
+
+        .reminder-card.today {
+            border-left-color: #7896d5;
+        }
+
+        .reminder-card.tomorrow {
+            border-left-color: #7568cb;
+        }
+
+        .reminder-card h4 {
+            font-size: 13px;
+            color: #344156;
+            margin-bottom: 11px;
+        }
+
+        .count {
+            font-size: 25px;
+            font-weight: 700;
+            color: #303c50;
+            margin-bottom: 10px;
+        }
+
+        .reminder-task {
+            font-size: 11px;
+            color: #68758a;
+            padding: 8px 0;
+            border-top: 1px solid #edf0f4;
+            overflow-wrap: anywhere;
+        }
+
+        .reminder-task a {
+            color: #6659bb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .reminder-empty {
+            color: #8792a4;
+            font-size: 11px;
+        }
+
         /* RESPONSIVE */
-        @media (max-width: 1000px) {
+        @media (max-width: 1100px) {
             .stats {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -673,10 +612,6 @@
             .reminder-grid {
                 grid-template-columns: 1fr;
             }
-
-            .global-search input {
-                width: 140px;
-            }
         }
 
         @media (max-width: 700px) {
@@ -686,13 +621,14 @@
 
             .sidebar {
                 width: 100%;
-                padding: 17px 20px;
-                border-right: none;
-                border-bottom: 1px solid #eeeef3;
+                min-height: auto;
+                padding: 18px;
+                background: linear-gradient(110deg, #202044, #514a9c);
             }
 
             .logo {
-                margin-bottom: 15px;
+                margin-bottom: 16px;
+                font-size: 27px;
             }
 
             .menu-title {
@@ -712,26 +648,27 @@
             }
 
             .main {
-                padding: 24px 17px;
+                padding: 22px 16px;
             }
 
             .topbar {
-                margin-bottom: 25px;
                 flex-wrap: wrap;
+                margin-bottom: 23px;
             }
 
             .topbar h2 {
-                font-size: 19px;
+                font-size: 20px;
             }
 
             .topbar-right {
-                gap: 9px;
+                width: 100%;
+                gap: 8px;
                 flex-wrap: wrap;
             }
 
             .global-search {
                 flex: 1;
-                min-width: 150px;
+                min-width: 120px;
             }
 
             .global-search input {
@@ -740,7 +677,8 @@
             }
 
             .profile {
-                padding: 11px;
+                padding: 0 10px;
+                white-space: nowrap;
             }
 
             .welcome {
@@ -748,40 +686,23 @@
             }
 
             .welcome h1 {
-                font-size: 23px;
+                font-size: 22px;
             }
 
             .stats {
-                gap: 12px;
+                gap: 11px;
             }
 
             .stat-card {
-                padding: 17px;
+                padding: 15px;
             }
 
             .stat-card h2 {
-                font-size: 24px;
+                font-size: 23px;
             }
 
             .panel {
-                padding: 18px;
-            }
-
-            .priority {
-                font-size: 10px;
-            }
-
-            .chart {
-                height: 190px;
-                gap: 5px;
-            }
-
-            .chart-day {
-                font-size: 10px;
-            }
-
-            .completion-info {
-                flex-wrap: wrap;
+                padding: 17px;
             }
 
             .subtask-stats {
@@ -789,11 +710,53 @@
             }
 
             .subtask-stat {
-                padding: 12px;
+                padding: 11px;
             }
 
             .subtask-stat strong {
-                font-size: 20px;
+                font-size: 19px;
+            }
+        }
+
+        /* SIDEBAR FIXED DAN KONTEN KANAN SCROLL */
+        @media (min-width: 701px) {
+            html,
+            body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                overflow: hidden !important;
+            }
+
+            .layout {
+                display: block;
+                width: 100%;
+                height: 100vh;
+                min-height: 0;
+                overflow: hidden;
+            }
+
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 250px;
+                height: 100vh;
+                overflow-y: auto;
+                z-index: 1000;
+            }
+
+            .main {
+                position: fixed;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                left: 250px;
+                height: 100vh;
+                overflow-y: auto;
+                overflow-x: hidden;
+                min-width: 0;
             }
         }
     </style>
@@ -839,12 +802,12 @@
         <nav class="menu">
             <a href="{{ route('profile.edit') }}"
                class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">
-                ⚙ Pengaturan Akun
+                Pengaturan Akun
             </a>
 
             <a href="{{ route('logout') }}"
                onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                ↪ Keluar
+                Keluar
             </a>
 
             <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
@@ -862,11 +825,23 @@
 
                 <form action="{{ route('search.index') }}" method="GET" class="global-search">
                     <input type="text" name="q" placeholder="Cari tugas atau proyek..." aria-label="Cari tugas atau proyek">
-                    <button type="submit" title="Cari">🔎</button>
+                    <button type="submit" title="Cari" aria-label="Cari">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="m20 20-4-4"></path>
+                        </svg>
+                    </button>
                 </form>
 
-                <a href="{{ route('notifications.index') }}" class="notification-link" title="Lihat Notifikasi">
-                    🔔
+                <a href="{{ route('notifications.index') }}"
+                   class="notification-link"
+                   title="Lihat Notifikasi"
+                   aria-label="Lihat Notifikasi">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                        <path d="M10 21h4"></path>
+                    </svg>
 
                     @php
                         $jumlahNotifikasiBelumDibaca = auth()->user()->unreadNotifications()->count();
@@ -879,15 +854,19 @@
                     @endif
                 </a>
 
-                <a href="{{ route('profile.edit') }}" class="profile" style="text-decoration: none; color: inherit; cursor: pointer;">
-                    👤 Akun Saya
+                <a href="{{ route('profile.edit') }}" class="profile">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M5 21a7 7 0 0 1 14 0"></path>
+                    </svg>
+                    Akun Saya
                 </a>
 
             </div>
         </div>
 
         <section class="welcome">
-            <h1>Selamat Datang! 👋</h1>
+            <h1>Selamat Datang</h1>
             <p>Selamat datang kembali! Berikut ringkasan produktivitas Anda.</p>
         </section>
 
@@ -947,7 +926,7 @@
 
             <div class="panel-header">
                 <h3>Progres Subtugas</h3>
-                <span style="font-size:12px;color:#999bad;">Keseluruhan</span>
+                <span style="font-size:12px;color:#8792a4;">Keseluruhan</span>
             </div>
 
             <div class="subtask-stats">
@@ -986,60 +965,11 @@
 
         </section>
 
-        <section class="panel chart-panel">
-
-            <div class="panel-header">
-                <div>
-                    <h3>Produktivitas 7 Hari Terakhir</h3>
-                    <p class="chart-subtitle">
-                        Jumlah tugas yang terakhir diperbarui sebagai selesai per hari.
-                    </p>
-                </div>
-            </div>
-
-            @php
-                $maksimumGrafik = max(1, $grafikProduktivitas->max('jumlah'));
-            @endphp
-
-            <div class="chart">
-
-                @foreach ($grafikProduktivitas as $data)
-
-                    <div class="chart-column">
-                        <span class="chart-value">{{ $data['jumlah'] }}</span>
-
-                        <div class="chart-bar"
-                             style="height: {{ max(4, ($data['jumlah'] / $maksimumGrafik) * 150) }}px;">
-                        </div>
-
-                        <span class="chart-day">{{ $data['tanggal'] }}</span>
-                    </div>
-
-                @endforeach
-
-            </div>
-
-            <div class="chart-legend">Tugas selesai</div>
-
-            <div class="completion-info">
-
-                <div>
-                    <span>Tingkat penyelesaian tugas</span><br>
-                    <strong>{{ $persenSelesai }}%</strong>
-                </div>
-
-                <div>
-                    <span>Total tugas selesai</span><br>
-                    <strong>{{ $tugasSelesai }}</strong>
-                </div>
-
-            </div>
-
-        </section>
+        {{-- BAGIAN PRODUKTIVITAS 7 HARI SUDAH DIHAPUS --}}
 
         <section class="reminder-section">
 
-            <h3>🔔 Pengingat Tenggat Tugas</h3>
+            <h3>Pengingat Tenggat Tugas</h3>
 
             <div class="reminder-grid">
 
@@ -1090,7 +1020,7 @@
 
         <section class="reminder-section">
 
-            <h3>📁 Pengingat Tenggat Proyek</h3>
+            <h3>Pengingat Tenggat Proyek</h3>
 
             <div class="reminder-grid">
 
@@ -1185,9 +1115,7 @@
                             </p>
 
                             @if($taskTotalSubtasks > 0)
-
                                 <div class="task-subtask-progress">
-
                                     <div class="subtask-bar">
                                         <div class="subtask-fill"
                                              style="width: {{ $taskSubtaskPercentage }}%">
@@ -1198,9 +1126,7 @@
                                         Subtugas: {{ $taskCompletedSubtasks }}/{{ $taskTotalSubtasks }} selesai
                                         ({{ $taskSubtaskPercentage }}%)
                                     </small>
-
                                 </div>
-
                             @endif
 
                         </div>
@@ -1216,11 +1142,9 @@
                     </div>
 
                 @empty
-
                     <p class="empty">
                         Belum ada tugas. Yuk, tambahkan tugas pertamamu!
                     </p>
-
                 @endforelse
 
                 <a href="{{ route('tasks.index') }}" class="all-tasks">
@@ -1233,11 +1157,10 @@
 
                 <div class="panel-header">
                     <h3>Progres Tugas</h3>
-                    <span style="font-size:12px;color:#999bad;">Keseluruhan</span>
+                    <span style="font-size:12px;color:#8792a4;">Keseluruhan</span>
                 </div>
 
                 <div class="progress-item">
-
                     <div class="progress-info">
                         <span>Tugas Selesai</span>
                         <span>{{ $persenSelesai }}%</span>
@@ -1246,11 +1169,9 @@
                     <div class="progress-bar">
                         <div class="progress-fill" style="width: {{ $persenSelesai }}%"></div>
                     </div>
-
                 </div>
 
                 <div class="progress-item">
-
                     <div class="progress-info">
                         <span>Sedang Dikerjakan</span>
                         <span>{{ $persenDikerjakan }}%</span>
@@ -1259,11 +1180,9 @@
                     <div class="progress-bar">
                         <div class="progress-fill green" style="width: {{ $persenDikerjakan }}%"></div>
                     </div>
-
                 </div>
 
                 <div class="progress-item">
-
                     <div class="progress-info">
                         <span>Belum Dimulai</span>
                         <span>{{ $persenBelumMulai }}%</span>
@@ -1272,7 +1191,6 @@
                     <div class="progress-bar">
                         <div class="progress-fill orange" style="width: {{ $persenBelumMulai }}%"></div>
                     </div>
-
                 </div>
 
             </div>
