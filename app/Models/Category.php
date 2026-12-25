@@ -6,24 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Project extends Model
+class Category extends Model
 {
     protected $fillable = [
         'user_id',
         'name',
-        'description',
-        'start_date',
-        'due_date',
-        'status',
+        'color',
     ];
-
-    protected function casts(): array
-    {
-        return [
-            'start_date' => 'date',
-            'due_date' => 'date',
-        ];
-    }
 
     public function user(): BelongsTo
     {

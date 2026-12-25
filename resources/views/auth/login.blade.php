@@ -306,12 +306,10 @@
         <div class="logo">PLAN<span>ORA</span></div>
 
         <div class="brand-content">
-            <h1>Bekerja Lebih Cerdas<br><span>Raih Lebih Banyak</span></h1>
+            <h1>Kerja Terarah<br><span>Hasil Maksimal</span></h1>
 
             <p>
-                Kelola tugas, atur alur pekerjaan,
-                dan capai tujuan Anda bersama PLANORA.
-                Mulai tingkatkan produktivitas Anda di sini.
+                Kelola tugas dan rutinitas harian dalam satu ruang kerja yang rapi.
             </p>
         </div>
 
@@ -322,10 +320,10 @@
 
     <section class="form-panel">
 
-        <h2>Selamat Datang Kembali!</h2>
+        <h2>Selamat Datang</h2>
 
         <p class="subtitle">
-            Masuk untuk melanjutkan ke ruang kerja Anda
+            Masuk ke ruang kerja PLANORA Anda.
         </p>
 
         <x-auth-session-status class="session-status"

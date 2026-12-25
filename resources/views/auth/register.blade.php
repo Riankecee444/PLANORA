@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar - PLANORA</title>
 
+    <!-- FONT LOGO PLANORA -->
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,800&display=swap" rel="stylesheet">
+
     <style>
         * {
             margin: 0;
@@ -74,16 +77,23 @@
             bottom: -80px;
         }
 
+        /* LOGO PLANORA */
         .logo {
+            font-family: 'Bodoni Moda', serif;
             font-size: 27px;
             font-weight: 800;
-            letter-spacing: 1px;
+            font-style: italic;
+            letter-spacing: -1.5px;
             position: relative;
             z-index: 1;
+            color: #ffffff;
         }
 
         .logo span {
-            color: #a99eff;
+            font-family: 'Bodoni Moda', serif;
+            font-style: italic;
+            font-weight: 800;
+            color: #ffffff;
         }
 
         .brand-content {
@@ -159,6 +169,11 @@
         .field input:focus {
             border-color: #7668d8;
             box-shadow: 0 0 0 3px rgba(118, 104, 216, 0.12);
+        }
+
+        .field input[type="password"]::-ms-reveal,
+        .field input[type="password"]::-ms-clear {
+            display: none;
         }
 
         .input-error {
@@ -274,12 +289,10 @@
         <div class="logo">PLAN<span>ORA</span></div>
 
         <div class="brand-content">
-            <h1>Mulai Atur<br><span>Wujudkan Tujuan</span></h1>
+            <h1>Mulai Teratur<br><span>Wujudkan Tujuan</span></h1>
 
             <p>
-                Buat akun PLANORA dan mulai kelola tugas,
-                proyek, serta aktivitas Anda dalam satu
-                ruang kerja yang lebih terorganisir.
+                Buat akun dan kelola seluruh tugas Anda dengan lebih terorganisir.
             </p>
         </div>
 
@@ -293,7 +306,7 @@
         <h2>Buat Akun Baru</h2>
 
         <p class="subtitle">
-            Lengkapi data berikut untuk bergabung dengan PLANORA.
+            Lengkapi data di bawah untuk memulai.
         </p>
 
         <form method="POST" action="{{ route('register') }}">

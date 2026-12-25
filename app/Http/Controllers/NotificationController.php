@@ -8,12 +8,16 @@ class NotificationController extends Controller
 {
     public function index()
     {
-        $notifications = auth()->user()
+        $user = auth()->user();
+
+        self::syncDeadlineReminders($user);
+
+        $notifications = $user
             ->notifications()
             ->latest()
             ->get();
 
-        $unreadCount = auth()->user()
+        $unreadCount = $user
             ->unreadNotifications()
             ->count();
 
@@ -21,6 +25,78 @@ class NotificationController extends Controller
             'notifications',
             'unreadCount'
         ));
+    }
+
+    public static function syncDeadlineReminders($user): void
+    {
+        $now = now();
+        $threshold = $now->copy()->addDays(3);
+
+        $incompleteTasks = $user->tasks()
+            ->where('status', '!=', 'selesai')
+            ->whereNotNull('due_date')
+            ->get();
+
+        foreach ($incompleteTasks as $task) {
+            $deadline = $task->due_time
+                ? \Carbon\Carbon::parse($task->due_date->format('Y-m-d') . ' ' . $task->due_time)
+                : $task->due_date->copy()->endOfDay();
+
+            if ($deadline->gt($threshold)) {
+                continue;
+            }
+
+            $detailUrl = route('tasks.edit', $task->id);
+            $timeSuffix = $task->due_time ? ' pukul ' . $task->due_time : '';
+
+            // Otomatis masuk Fokus Utama jika belum tinggi
+            if ($task->priority !== 'tinggi') {
+                $task->update(['priority' => 'tinggi']);
+
+                $user->activityLogs()->create([
+                    'activity_type' => 'diperbarui',
+                    'description' => 'Tugas otomatis menjadi Fokus Utama (H-3): ' . $task->title,
+                    'related_type' => 'task',
+                    'related_id' => $task->id,
+                ]);
+
+                $user->notify(new \App\Notifications\DeadlineReminder(
+                    'Masuk Fokus Utama Otomatis',
+                    'Tugas "' . $task->title . '" otomatis menjadi Fokus Utama karena tenggat mendekati H-3 (' . $task->due_date->format('d M Y') . $timeSuffix . ').',
+                    'fokus_utama',
+                    $detailUrl
+                ));
+            }
+
+            $alreadyNotifiedToday = $user->notifications()
+                ->where('data->type', 'deadline')
+                ->where('data->url', $detailUrl)
+                ->whereDate('created_at', today())
+                ->exists();
+
+            if ($alreadyNotifiedToday) {
+                continue;
+            }
+
+            if ($deadline->lt($now)) {
+                $title = 'Tugas Melewati Tenggat';
+                $message = 'Tugas "' . $task->title . '" sudah melewati tenggat (' . $task->due_date->format('d M Y') . $timeSuffix . ').';
+            } elseif ($task->due_date->isSameDay($now)) {
+                $title = 'Tenggat Tugas Hari Ini';
+                $message = 'Tugas "' . $task->title . '" jatuh tempo hari ini' . $timeSuffix . '.';
+            } else {
+                $daysLeft = max(1, (int) ceil($now->diffInHours($deadline) / 24));
+                $title = 'Tenggat Tugas Mendekat';
+                $message = 'Tugas "' . $task->title . '" jatuh tempo dalam ' . $daysLeft . ' hari (' . $task->due_date->format('d M Y') . $timeSuffix . ').';
+            }
+
+            $user->notify(new \App\Notifications\DeadlineReminder(
+                $title,
+                $message,
+                'deadline',
+                $detailUrl
+            ));
+        }
     }
 
     public function markAsRead(Request $request, $id)

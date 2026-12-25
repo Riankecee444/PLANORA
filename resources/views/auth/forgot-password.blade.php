@@ -265,12 +265,10 @@
         <div class="logo">PLAN<span>ORA</span></div>
 
         <div class="brand-content">
-            <h1>Jangan Khawatir<br><span>Akun Anda Aman</span></h1>
+            <h1>Pulihkan Akses<br><span>Akun Anda</span></h1>
 
             <p>
-                Lupa kata sandi bukan masalah
-                Ikuti langkah pemulihan untuk mendapatkan
-                kembali akses ke ruang kerja PLANORA Anda
+                Atur ulang kata sandi dengan cepat untuk kembali ke ruang kerja.
             </p>
         </div>
 
@@ -284,9 +282,7 @@
         <h2>Lupa Kata Sandi?</h2>
 
         <p class="subtitle">
-            Masukkan alamat email yang terdaftar.
-            Kami akan mengirimkan tautan untuk membuat
-            kata sandi baru.
+            Masukkan email terdaftar untuk membuat kata sandi baru.
         </p>
 
         <x-auth-session-status class="session-status"
@@ -325,7 +321,7 @@
             </div>
 
             <button type="submit" class="reset-button">
-                Kirim Tautan Reset Kata Sandi
+                Lanjutkan Reset Kata Sandi
             </button>
         </form>
 

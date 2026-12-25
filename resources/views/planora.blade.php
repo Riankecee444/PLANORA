@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -17,7 +16,7 @@
         }
 
         body {
-            background: #f2f2ff;
+            background: #f8f9fc;
             color: #29294b;
         }
 
@@ -30,35 +29,40 @@
         .sidebar {
             width: 250px;
             min-height: 100vh;
-            background: linear-gradient(180deg, #202044 0%, #35336f 55%, #514a9c 100%);
-            padding: 30px 20px;
+            background: linear-gradient(180deg, #1d1d3f 0%, #312f68 58%, #4c4594 100%);
+            padding: 28px 18px 22px;
             flex-shrink: 0;
             box-shadow: 5px 0 25px rgba(38, 35, 91, .10);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         /* LOGO PLANORA */
-.logo {
-    font-family: 'Bodoni Moda', serif;
-    font-size: 30px;
-    font-weight: 800;
-    font-style: italic;
-    color: #ffffff;
-    margin-bottom: 48px;
-    letter-spacing: -1.5px;
-    line-height: 1.2;
-}
+        .logo {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 30px;
+            font-weight: 800;
+            font-style: italic;
+            color: #ffffff;
+            margin-bottom: 36px;
+            padding: 0 6px;
+            letter-spacing: -1.5px;
+            line-height: 1.2;
+        }
 
-.logo span {
-    font-family: inherit;
-    font-style: inherit;
-    font-weight: inherit;
-    color: #ffffff;
-}
+        .logo span {
+            font-family: inherit;
+            font-style: inherit;
+            font-weight: inherit;
+            color: #ffffff;
+        }
 
         .menu-title {
             font-size: 10px;
-            color: #aaa8d5;
-            margin: 25px 0 13px;
+            color: rgba(255, 255, 255, 0.72);
+            margin: 22px 0 10px;
+            padding: 0 8px;
             font-weight: 700;
             letter-spacing: 1.2px;
         }
@@ -66,92 +70,198 @@
         .menu a {
             display: flex;
             align-items: center;
+            gap: 11px;
             text-decoration: none;
-            color: #e3e1fa;
-            padding: 13px 15px;
+            color: #ffffff;
+            padding: 11px 13px;
             border-radius: 10px;
-            margin-bottom: 7px;
+            margin-bottom: 5px;
             font-size: 13px;
-            transition: .2s ease;
+            transition: .18s ease;
+        }
+
+        .menu a svg {
+            width: 17px;
+            height: 17px;
+            stroke-width: 1.9;
+            opacity: 0.9;
+            flex-shrink: 0;
         }
 
         .menu a:hover {
-            background: rgba(255,255,255,.19);
+            background: rgba(255,255,255,.15);
             color: #ffffff;
-            transform: translateX(3px);
+            transform: translateX(2px);
         }
 
         .menu a.active {
-            background: transparent;
-            color: #e3e1fa;
-            font-weight: 400;
+            background: rgba(255,255,255,.18);
+            color: #ffffff;
+            font-weight: 600;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,.10);
         }
 
         .menu a.active:hover {
-            background: rgba(255,255,255,.19);
+            background: rgba(255,255,255,.22);
             color: #ffffff;
-            transform: translateX(3px);
+            transform: translateX(2px);
+        }
+
+        .sidebar-user {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 11px 12px;
+            margin-top: 20px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .sidebar-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #8b7ef0, #5b8ef0);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .sidebar-user-info { min-width: 0; }
+
+        .sidebar-user-name {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sidebar-user-email {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.72);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         /* MAIN */
         .main {
             flex: 1;
             min-width: 0;
-            padding: 30px 38px;
+            padding: 28px 36px;
             background:
-                radial-gradient(circle at 5% 0%, rgba(130, 113, 224, .13), transparent 30%),
-                radial-gradient(circle at 95% 5%, rgba(91, 143, 226, .13), transparent 28%),
-                linear-gradient(135deg, #f0efff 0%, #f7f7ff 52%, #edf3ff 100%);
+                radial-gradient(circle at 0% 0%, rgba(102, 88, 201, 0.065), transparent 34%),
+                radial-gradient(circle at 100% 0%, rgba(79, 140, 235, 0.055), transparent 32%),
+                #f6f7fb;
         }
 
+        /* TOPBAR */
         .topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 18px;
-            margin-bottom: 30px;
+            gap: 16px;
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #eaecf4;
         }
 
-        .topbar h2 {
-            font-size: 23px;
-            color: #29294b;
-            font-weight: 650;
+        .topbar-left {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .topbar-left h2 {
+            font-size: 22px;
+            color: #1f243d;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .topbar-left span {
+            font-size: 12px;
+            color: #7d839b;
         }
 
         .topbar-right {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
-        /* SEARCH */
+        .realtime-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            height: 40px;
+            padding: 0 14px;
+            background: #ffffff;
+            border: 1px solid #e7e9f2;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #3a3f5c;
+            white-space: nowrap;
+        }
+
+        .realtime-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #6658c9;
+            flex-shrink: 0;
+        }
+
+        .completion-pill {
+            display: inline-flex;
+            align-items: center;
+            height: 40px;
+            padding: 0 14px;
+            background: #f1effd;
+            border: 1px solid #e1dcfb;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #5b4ec4;
+            white-space: nowrap;
+        }
+
         .global-search {
             display: flex;
             align-items: center;
-            height: 43px;
+            height: 40px;
             padding: 0 13px;
-            background: rgba(255,255,255,.96);
-            border: 1px solid #e4e2f5;
-            border-radius: 9px;
-            box-shadow: 0 4px 15px rgba(65, 57, 130, .055);
+            background: #ffffff;
+            border: 1px solid #e7e9f2;
+            border-radius: 10px;
+            transition: border-color .2s, box-shadow .2s;
         }
 
         .global-search:focus-within {
-            border-color: #8276d9;
-            box-shadow: 0 0 0 3px rgba(112, 99, 204, .11);
+            border-color: #7c6fe0;
+            box-shadow: 0 0 0 3px rgba(112, 99, 204, .10);
         }
 
         .global-search input {
-            width: 190px;
+            width: 185px;
             border: none;
             outline: none;
-            font-size: 12px;
-            color: #344156;
+            font-size: 13px;
+            color: #2c344b;
             background: transparent;
         }
 
         .global-search input::placeholder {
-            color: #929bad;
+            color: #969cb2;
         }
 
         .global-search button {
@@ -162,454 +272,577 @@
             background: transparent;
             color: #6659bb;
             cursor: pointer;
-            padding: 3px;
+            padding: 2px;
         }
 
         .global-search svg,
-        .notification-link svg,
-        .profile svg {
-            width: 19px;
-            height: 19px;
+        .notification-link svg {
+            width: 18px;
+            height: 18px;
             stroke-width: 1.8;
             flex-shrink: 0;
         }
 
-        /* NOTIFICATION */
         .notification-link {
             position: relative;
-            width: 43px;
-            height: 43px;
+            width: 40px;
+            height: 40px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #6659bb;
-            background: rgba(255,255,255,.96);
-            border: 1px solid #e4e2f5;
-            border-radius: 9px;
+            color: #5d51b8;
+            background: #ffffff;
+            border: 1px solid #e7e9f2;
+            border-radius: 10px;
             text-decoration: none;
-            transition: .2s;
-            box-shadow: 0 4px 15px rgba(65, 57, 130, .055);
+            transition: border-color .2s, background-color .2s;
         }
 
-        .notification-link:hover,
-        .profile:hover {
-            border-color: #b9b0ec;
-            box-shadow: 0 4px 12px rgba(31,45,67,.08);
-            transform: translateY(-2px);
+        .notification-link:hover {
+            border-color: #c5bef0;
+            background: #faf9ff;
         }
 
         .notification-badge {
             position: absolute;
-            top: -6px;
-            right: -6px;
+            top: -5px;
+            right: -5px;
             min-width: 18px;
             height: 18px;
             padding: 0 4px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #c96f6f;
+            background: #d95f6b;
             color: #ffffff;
             border-radius: 20px;
             font-size: 10px;
             font-weight: 700;
-            border: 2px solid #f4f6fa;
-        }
-
-        .profile {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            height: 43px;
-            padding: 0 15px;
-            color: #39375f;
-            background: rgba(255,255,255,.96);
-            border: 1px solid #e4e2f5;
-            border-radius: 9px;
-            font-size: 13px;
-            font-weight: 500;
-            text-decoration: none;
-            transition: .2s;
-            box-shadow: 0 4px 15px rgba(65, 57, 130, .055);
-        }
-
-        /* WELCOME */
-        .welcome {
-            margin-bottom: 25px;
-            padding: 27px;
-            border-radius: 13px;
-            background: linear-gradient(115deg, #ffffff 0%, #f3f0ff 55%, #edf3ff 100%);
-            border: 1px solid #e3e0f6;
-            box-shadow: 0 8px 25px rgba(65, 57, 130, .065);
-        }
-
-        .welcome h1 {
-            font-size: 25px;
-            color: #263247;
-            margin-bottom: 8px;
-        }
-
-        .welcome p {
-            color: #777995;
-            font-size: 13px;
+            border: 2px solid #f8f9fc;
         }
 
         /* STATISTICS */
         .stats {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 14px;
             margin-bottom: 24px;
         }
 
         .stat-card {
-            padding: 21px;
+            padding: 18px 20px;
             background: #ffffff;
-            border: 1px solid #e5e2f5;
-            border-radius: 12px;
-            box-shadow: 0 6px 20px rgba(65, 57, 130, .055);
-            transition: .2s;
+            border: 1px solid #ebedf5;
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(28, 32, 58, .025);
+            transition: border-color .2s, box-shadow .2s;
         }
 
-        .stat-card:hover,
-        .panel:hover,
-        .reminder-card:hover {
-            box-shadow: 0 12px 28px rgba(65, 57, 130, .09);
-            transform: translateY(-2px);
+        .stat-card:hover {
+            border-color: #d6d1f3;
+            box-shadow: 0 6px 18px rgba(42, 46, 82, .05);
+        }
+
+        .stat-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
         }
 
         .stat-card p {
-            color: #85839f;
+            color: #7d839b;
             font-size: 12px;
-            margin-bottom: 13px;
+            font-weight: 600;
+            margin: 0;
         }
 
+        .stat-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stat-icon svg {
+            width: 16px;
+            height: 16px;
+            stroke-width: 2;
+        }
+
+        .stat-icon.indigo { background: #f1effd; color: #6658c9; }
+        .stat-icon.mint   { background: #eaf7f0; color: #27945c; }
+        .stat-icon.sky    { background: #edf4ff; color: #3b82f6; }
+        .stat-icon.rose   { background: #fdeff1; color: #d64556; }
+        .stat-icon.violet { background: #e8e4fc; color: #5b4ec4; }
+
         .stat-card h2 {
-            font-size: 28px;
-            color: #34315f;
+            font-size: 26px;
+            font-weight: 700;
+            color: #232845;
+            letter-spacing: -0.5px;
         }
 
         .stat-card small {
             display: block;
-            margin-top: 8px;
-            color: #85839f;
+            margin-top: 6px;
+            color: #8f95ab;
             font-size: 11px;
         }
 
         .extra-stat {
-            background: linear-gradient(135deg, #6658c9, #526fd0);
-            border: none;
-            box-shadow: 0 8px 22px rgba(91, 82, 190, .20);
+            background: linear-gradient(145deg, #ffffff 0%, #f4f2ff 100%);
+            border: 1px solid #e1dcfb;
         }
 
-        .extra-stat p,
-        .extra-stat h2,
-        .extra-stat small {
-            color: #ffffff;
+        .extra-stat h2 {
+            color: #5b4ec4;
         }
 
-        /* PANELS */
-        .panel {
-            background: rgba(255,255,255,.96);
-            border: 1px solid #e5e2f5;
-            border-radius: 13px;
-            padding: 23px;
-            box-shadow: 0 7px 23px rgba(65, 57, 130, .055);
-            min-width: 0;
-            transition: .2s;
+        /* WORKSPACE 2-COLUMN GRID */
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.7fr) 330px;
+            gap: 22px;
+            align-items: start;
         }
 
-        .panel-header {
+        /* LEFT: TASK LIST SECTION */
+        .section-intro {
+            margin-bottom: 16px;
+        }
+
+        .section-intro h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1f243d;
+            letter-spacing: -0.3px;
+            margin-bottom: 5px;
+        }
+
+        .section-intro p {
+            font-size: 13px;
+            color: #798099;
+        }
+
+        .task-toolbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 12px;
-            margin-bottom: 22px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
         }
 
-        .panel-header h3 {
-            font-size: 16px;
-            color: #29294b;
-        }
-
-        .panel-header a,
-        .all-tasks {
-            color: #6659bb;
-            text-decoration: none;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .content-grid {
-            display: grid;
-            grid-template-columns: 1.6fr 1fr;
-            gap: 20px;
-        }
-
-        /* TASK */
-        .task {
+        .filter-pills {
             display: flex;
             align-items: center;
-            gap: 13px;
-            padding: 16px 0;
-            border-bottom: 1px solid #edf0f4;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
-        .task:last-child {
+        .filter-pill {
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid #e4e6f0;
+            background: #ffffff;
+            color: #5a607a;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .18s ease;
+        }
+
+        .filter-pill:hover {
+            border-color: #c5bef0;
+            color: #4f43b5;
+        }
+
+        .filter-pill.active {
+            background: #6658c9;
+            border-color: #6658c9;
+            color: #ffffff;
+        }
+
+        .date-filter-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            background: #f1effd;
+            border: 1px solid #dfd9fa;
+            border-radius: 10px;
+            font-size: 12px;
+            color: #4b3fb5;
+        }
+
+        .date-filter-banner.show {
+            display: flex;
+        }
+
+        .date-filter-banner button {
+            border: none;
+            background: #6658c9;
+            color: #ffffff;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .task-card {
+            background: #ffffff;
+            border: 1px solid #ebedf5;
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(28, 32, 58, .025);
+            overflow: hidden;
+        }
+
+        .task-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: #fafbfe;
+            border-bottom: 1px solid #eef0f6;
+        }
+
+        .task-card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-card-title h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #232845;
+        }
+
+        .task-count {
+            font-size: 12px;
+            color: #7d839b;
+        }
+
+        .manage-link {
+            font-size: 12px;
+            font-weight: 600;
+            color: #6658c9;
+            text-decoration: none;
+        }
+
+        .manage-link:hover {
+            text-decoration: underline;
+        }
+
+        .task-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px 20px;
+            border-bottom: 1px solid #f0f2f7;
+            transition: background-color .15s;
+        }
+
+        .task-row:last-child {
             border-bottom: none;
         }
 
-        .task input {
-            width: 19px;
-            height: 19px;
-            accent-color: #6658c9;
-            border: 2px solid #6658c9;
-            outline: 1px solid rgba(102, 88, 201, 0.35);
-            outline-offset: 1px;
-            cursor: default;
+        .task-row:hover {
+            background: #fafaff;
         }
 
-        .task-info {
+        .task-row-body {
             flex: 1;
             min-width: 0;
         }
 
-        .task-info h4 {
-            color: #303c50;
-            font-size: 13px;
-            margin-bottom: 6px;
+        .task-row-title {
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #232845;
+            text-decoration: none;
+            margin-bottom: 5px;
             overflow-wrap: anywhere;
         }
 
-        .task-info p {
-            color: #8590a2;
-            font-size: 11px;
+        .task-row-title:hover {
+            color: #6658c9;
         }
 
-        .priority {
-            padding: 6px 10px;
-            border-radius: 20px;
-            background: #f0edff;
-            color: #6659bb;
-            font-size: 10px;
+        .task-row-title.done {
+            text-decoration: line-through;
+            color: #8f95ab;
+            font-weight: 500;
+        }
+
+        .task-row-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 11px;
+            color: #7d839b;
+        }
+
+        .status-chip {
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            background: #f1effd;
+            color: #5d50c6;
+        }
+
+        .status-chip.done {
+            background: #eaf7f0;
+            color: #2f7d57;
+        }
+
+        .status-chip.progress {
+            background: #edf3ff;
+            color: #466ec4;
+        }
+
+        .status-chip.overdue {
+            background: #fdeff1;
+            color: #c24b5a;
+        }
+
+        .priority-badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            background: #f1effd;
+            color: #6658c9;
             white-space: nowrap;
         }
 
-        .medium {
+        .priority-badge.medium {
             background: #edf3ff;
-            color: #5272bd;
+            color: #4b70c7;
         }
 
-        .low {
-            background: #edf5f1;
-            color: #52866b;
+        .priority-badge.low {
+            background: #eef7f2;
+            color: #428162;
         }
 
-        .empty {
-            color: #8792a4;
-            font-size: 12px;
-            padding: 15px 0;
+        .empty-tasks {
+            padding: 34px 20px;
+            text-align: center;
+            color: #858ba2;
+            font-size: 13px;
         }
 
-        .all-tasks {
-            display: inline-block;
-            margin-top: 15px;
+        /* RIGHT COLUMN: CALENDAR & PRIORITY */
+        .side-column {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
         }
 
-        /* PROGRESS */
-        .progress-item {
-            margin-bottom: 25px;
+        .side-card {
+            background: #ffffff;
+            border: 1px solid #ebedf5;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(28, 32, 58, .025);
         }
 
-        .progress-info {
+        .cal-header {
             display: flex;
             justify-content: space-between;
-            font-size: 12px;
-            margin-bottom: 10px;
+            align-items: center;
+            margin-bottom: 16px;
         }
 
-        .progress-info span:last-child {
-            color: #8792a4;
+        .cal-header h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1f243d;
         }
 
-        .progress-bar,
-        .subtask-bar {
-            height: 9px;
-            background: #eeedf7;
-            border-radius: 20px;
-            overflow: hidden;
+        .cal-nav {
+            display: flex;
+            gap: 6px;
         }
 
-        .progress-fill,
-        .subtask-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #9184e8, #6256c5);
-            border-radius: 20px;
+        .cal-nav button {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            border: 1px solid #e7e9f2;
+            background: #ffffff;
+            color: #4b516e;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: .15s;
         }
 
-        .progress-fill.green {
-            background: linear-gradient(90deg, #8eb9d9, #628bc4);
+        .cal-nav button:hover {
+            background: #f3f1fd;
+            border-color: #c8c0f2;
+            color: #5d50c6;
         }
 
-        .progress-fill.orange {
-            background: linear-gradient(90deg, #b9a7e8, #8975d1);
-        }
-
-        /* SUBTASK */
-        .subtask-panel {
-            margin-bottom: 24px;
-            background: linear-gradient(120deg, #ffffff, #f5f2ff 60%, #eff4ff);
-        }
-
-        .subtask-stats {
+        .cal-weekdays {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 13px;
-            margin-bottom: 22px;
-        }
-
-        .subtask-stat {
-            padding: 16px;
-            background: #f4f1ff;
-            border: 1px solid #e6e1fa;
-            border-radius: 10px;
-        }
-
-        .subtask-stat:nth-child(2) {
-            background: #f0f3ff;
-        }
-
-        .subtask-stat:nth-child(3) {
-            background: #edf3ff;
-        }
-
-        .subtask-stat span {
-            display: block;
-            color: #7d899d;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
             font-size: 11px;
+            font-weight: 600;
+            color: #8c92a8;
             margin-bottom: 8px;
         }
 
-        .subtask-stat strong {
-            font-size: 22px;
-            color: #6659bb;
+        .cal-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
         }
 
-        .subtask-progress-title {
+        .cal-day {
+            position: relative;
+            height: 34px;
+            border-radius: 9px;
+            border: none;
+            background: transparent;
+            color: #2e3452;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: .15s;
+        }
+
+        .cal-day:hover:not(.empty-day) {
+            background: #f1effd;
+            color: #5d50c6;
+        }
+
+        .cal-day.today {
+            background: #6658c9;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .cal-day.selected:not(.today) {
+            background: #e9e5fc;
+            color: #4b3fb5;
+            font-weight: 700;
+        }
+
+        .cal-day.has-task::after {
+            content: "";
+            position: absolute;
+            bottom: 4px;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #6658c9;
+        }
+
+        .cal-day.today.has-task::after {
+            background: #ffffff;
+        }
+
+        .cal-day.empty-day {
+            cursor: default;
+        }
+
+        .cal-hint {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid #f0f2f7;
+            font-size: 12px;
+            color: #7d839b;
+            line-height: 1.5;
+        }
+
+        .side-card-head {
             display: flex;
             justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .side-card-head h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1f243d;
+        }
+
+        .side-card-head span {
             font-size: 12px;
-            margin-bottom: 10px;
+            color: #7d839b;
         }
 
-        .subtask-progress-title span:last-child {
-            color: #6659bb;
-            font-weight: 700;
+        .side-card-desc {
+            font-size: 12px;
+            color: #7d839b;
+            line-height: 1.5;
+            margin-bottom: 12px;
         }
 
-        .task-subtask-progress {
-            margin-top: 9px;
-            max-width: 250px;
-        }
-
-        .task-subtask-progress .subtask-bar {
-            height: 6px;
-        }
-
-        .task-subtask-progress small {
-            display: block;
-            margin-top: 5px;
-            color: #929bad;
-            font-size: 10px;
-        }
-
-        .subtask-fill {
-            background: linear-gradient(90deg, #6658c9, #7d91df);
-        }
-
-        /* REMINDERS */
-        .reminder-section {
-            margin-bottom: 24px;
-        }
-
-        .reminder-section h3 {
-            font-size: 16px;
-            color: #29294b;
-            margin-bottom: 14px;
-        }
-
-        .reminder-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-        }
-
-        .reminder-card {
-            background: #ffffff;
-            border: 1px solid #e5e2f5;
-            border-left: 4px solid #7568cb;
-            border-radius: 11px;
-            padding: 17px;
-            box-shadow: 0 5px 18px rgba(65, 57, 130, .05);
-            min-width: 0;
-            transition: .2s;
-        }
-
-        .reminder-card.overdue {
-            border-left-color: #c97883;
-        }
-
-        .reminder-card.today {
-            border-left-color: #7896d5;
-        }
-
-        .reminder-card.tomorrow {
-            border-left-color: #7568cb;
-        }
-
-        .reminder-card h4 {
-            font-size: 13px;
-            color: #344156;
-            margin-bottom: 11px;
-        }
-
-        .count {
-            font-size: 25px;
-            font-weight: 700;
-            color: #303c50;
-            margin-bottom: 10px;
-        }
-
-        .reminder-task {
-            font-size: 11px;
-            color: #68758a;
-            padding: 8px 0;
-            border-top: 1px solid #edf0f4;
-            overflow-wrap: anywhere;
-        }
-
-        .reminder-task a {
-            color: #6659bb;
+        .focus-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            background: #f8f9fd;
+            border: 1px solid #eceef6;
+            border-radius: 10px;
+            margin-bottom: 8px;
             text-decoration: none;
-            font-weight: 600;
+            transition: border-color .15s;
         }
 
-        .reminder-empty {
-            color: #8792a4;
+        .focus-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .focus-item:hover {
+            border-color: #cfc9f4;
+        }
+
+        .focus-item-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #232845;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .focus-item-date {
             font-size: 11px;
+            color: #7d839b;
+            white-space: nowrap;
         }
 
         /* RESPONSIVE */
-        @media (max-width: 1100px) {
+        @media (max-width: 1150px) {
             .stats {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(3, minmax(0, 1fr));
             }
 
-            .content-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .reminder-grid {
+            .workspace-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -631,7 +864,8 @@
                 font-size: 27px;
             }
 
-            .menu-title {
+            .menu-title,
+            .sidebar-user {
                 display: none;
             }
 
@@ -648,49 +882,30 @@
             }
 
             .main {
-                padding: 22px 16px;
+                padding: 20px 16px;
             }
 
             .topbar {
-                flex-wrap: wrap;
-                margin-bottom: 23px;
-            }
-
-            .topbar h2 {
-                font-size: 20px;
+                flex-direction: column;
+                align-items: flex-start;
             }
 
             .topbar-right {
                 width: 100%;
-                gap: 8px;
-                flex-wrap: wrap;
             }
 
             .global-search {
                 flex: 1;
-                min-width: 120px;
+                min-width: 140px;
             }
 
             .global-search input {
                 width: 100%;
-                min-width: 0;
-            }
-
-            .profile {
-                padding: 0 10px;
-                white-space: nowrap;
-            }
-
-            .welcome {
-                padding: 21px;
-            }
-
-            .welcome h1 {
-                font-size: 22px;
             }
 
             .stats {
-                gap: 11px;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
             }
 
             .stat-card {
@@ -698,23 +913,7 @@
             }
 
             .stat-card h2 {
-                font-size: 23px;
-            }
-
-            .panel {
-                padding: 17px;
-            }
-
-            .subtask-stats {
-                gap: 8px;
-            }
-
-            .subtask-stat {
-                padding: 11px;
-            }
-
-            .subtask-stat strong {
-                font-size: 19px;
+                font-size: 22px;
             }
         }
 
@@ -766,65 +965,103 @@
 <div class="layout">
 
     <aside class="sidebar">
-        <div class="logo">PLAN<span>ORA</span></div>
+        <div>
+            <div class="logo">PLAN<span>ORA</span></div>
 
-        <div class="menu-title">MENU UTAMA</div>
+            <div class="menu-title">MENU UTAMA</div>
 
-        <nav class="menu">
-            <a href="{{ route('dashboard') }}"
-               class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                Dashboard
-            </a>
+            <nav class="menu">
+                <a href="{{ route('dashboard') }}"
+                   class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                    </svg>
+                    Dashboard
+                </a>
 
-            <a href="{{ route('tasks.index') }}"
-               class="{{ request()->routeIs('tasks.*') ? 'active' : '' }}">
-                Tugas Saya
-            </a>
+                <a href="{{ route('tasks.index') }}"
+                   class="{{ request()->routeIs('tasks.*') ? 'active' : '' }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 11l3 3L22 4"></path>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                    Tugas Saya
+                </a>
 
-            <a href="{{ route('projects.index') }}"
-               class="{{ request()->routeIs('projects.*') ? 'active' : '' }}">
-                Proyek
-            </a>
+                <a href="{{ route('activity-logs.index') }}"
+                   class="{{ request()->routeIs('activity-logs.*') ? 'active' : '' }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15 15"></polyline>
+                    </svg>
+                    Riwayat Aktivitas
+                </a>
+            </nav>
 
-            <a href="{{ route('calendar.index') }}"
-               class="{{ request()->routeIs('calendar.*') ? 'active' : '' }}">
-                Kalender
-            </a>
+            <div class="menu-title">PENGATURAN</div>
 
-            <a href="{{ route('activity-logs.index') }}"
-               class="{{ request()->routeIs('activity-logs.*') ? 'active' : '' }}">
-                Riwayat Aktivitas
-            </a>
-        </nav>
+            <nav class="menu">
+                <a href="{{ route('profile.edit') }}"
+                   class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M5 21a7 7 0 0 1 14 0"></path>
+                    </svg>
+                    Pengaturan Akun
+                </a>
 
-        <div class="menu-title">PENGATURAN</div>
+                <a href="{{ route('logout') }}"
+                   onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Keluar
+                </a>
 
-        <nav class="menu">
-            <a href="{{ route('profile.edit') }}"
-               class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">
-                Pengaturan Akun
-            </a>
+                <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
+                    @csrf
+                </form>
+            </nav>
+        </div>
 
-            <a href="{{ route('logout') }}"
-               onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                Keluar
-            </a>
-
-            <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
-                @csrf
-            </form>
-        </nav>
+        <div class="sidebar-user">
+            <div class="sidebar-avatar">
+                {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+            </div>
+            <div class="sidebar-user-info">
+                <div class="sidebar-user-name">{{ auth()->user()->name }}</div>
+                <div class="sidebar-user-email">{{ auth()->user()->email }}</div>
+            </div>
+        </div>
     </aside>
+
+    @include('layouts.toast')
 
     <main class="main">
 
         <div class="topbar">
-            <h2>Dashboard</h2>
+            <div class="topbar-left">
+                <h2>Dashboard</h2>
+                <span>Selamat datang kembali, {{ auth()->user()->name }}</span>
+            </div>
 
             <div class="topbar-right">
+                <div class="realtime-date" title="Tanggal hari ini">
+                    <span class="realtime-dot"></span>
+                    <span id="realtimeDateText">{{ now()->locale('id')->translatedFormat('l, d F Y') }}</span>
+                </div>
+
+                <div class="completion-pill">
+                    {{ $tugasSelesai }}/{{ $totalTugas }} selesai
+                </div>
 
                 <form action="{{ route('search.index') }}" method="GET" class="global-search">
-                    <input type="text" name="q" placeholder="Cari tugas atau proyek..." aria-label="Cari tugas atau proyek">
+                    <input type="text" name="q" placeholder="Cari tugas..." aria-label="Cari tugas">
                     <button type="submit" title="Cari" aria-label="Cari">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="11" cy="11" r="7"></circle>
@@ -853,352 +1090,416 @@
                         </span>
                     @endif
                 </a>
-
-                <a href="{{ route('profile.edit') }}" class="profile">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="8" r="4"></circle>
-                        <path d="M5 21a7 7 0 0 1 14 0"></path>
-                    </svg>
-                    Akun Saya
-                </a>
-
             </div>
         </div>
 
-        <section class="welcome">
-            <h1>Selamat Datang</h1>
-            <p>Selamat datang kembali! Berikut ringkasan produktivitas Anda.</p>
-        </section>
-
-        @php
-            $tasks->load('subtasks');
-
-            $totalSubtasks = $tasks->sum(function ($task) {
-                return $task->subtasks->count();
-            });
-
-            $completedSubtasks = $tasks->sum(function ($task) {
-                return $task->subtasks->where('is_completed', true)->count();
-            });
-
-            $incompleteSubtasks = $totalSubtasks - $completedSubtasks;
-
-            $subtaskPercentage = $totalSubtasks > 0
-                ? round(($completedSubtasks / $totalSubtasks) * 100)
-                : 0;
-        @endphp
-
         <section class="stats">
-
             <div class="stat-card">
-                <p>Total Tugas</p>
+                <div class="stat-card-top">
+                    <p>Total Tugas</p>
+                    <span class="stat-icon indigo" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 11l3 3L22 4"></path>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                        </svg>
+                    </span>
+                </div>
                 <h2>{{ $totalTugas }}</h2>
                 <small>Semua tugas Anda</small>
             </div>
 
             <div class="stat-card">
-                <p>Tugas Selesai</p>
+                <div class="stat-card-top">
+                    <p>Tugas Selesai</p>
+                    <span class="stat-icon mint" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <polyline points="9 12 11 14 15 10"></polyline>
+                        </svg>
+                    </span>
+                </div>
                 <h2>{{ $tugasSelesai }}</h2>
                 <small>Tugas telah diselesaikan</small>
             </div>
 
             <div class="stat-card">
-                <p>Sedang Dikerjakan</p>
+                <div class="stat-card-top">
+                    <p>Sedang Dikerjakan</p>
+                    <span class="stat-icon sky" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <polyline points="12 7 12 12 15 14"></polyline>
+                        </svg>
+                    </span>
+                </div>
                 <h2>{{ $sedangDikerjakan }}</h2>
-                <small>Tugas yang sedang dikerjakan</small>
+                <small>Tugas dalam proses</small>
             </div>
 
             <div class="stat-card">
-                <p>Terlambat</p>
+                <div class="stat-card-top">
+                    <p>Terlambat</p>
+                    <span class="stat-icon rose" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                    </span>
+                </div>
                 <h2>{{ $terlambat }}</h2>
                 <small>Perlu segera diselesaikan</small>
             </div>
 
             <div class="stat-card extra-stat">
-                <p>Tugas Belum Selesai</p>
+                <div class="stat-card-top">
+                    <p>Tugas Belum Selesai</p>
+                    <span class="stat-icon violet" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2v4"></path>
+                            <path d="M12 18v4"></path>
+                            <path d="M4.93 4.93l2.83 2.83"></path>
+                            <path d="M16.24 16.24l2.83 2.83"></path>
+                        </svg>
+                    </span>
+                </div>
                 <h2>{{ $belumSelesai }}</h2>
                 <small>{{ $persenBelumSelesai }}% dari seluruh tugas</small>
             </div>
-
         </section>
 
-        <section class="panel subtask-panel">
+        <section class="workspace-grid">
 
-            <div class="panel-header">
-                <h3>Progres Subtugas</h3>
-                <span style="font-size:12px;color:#8792a4;">Keseluruhan</span>
-            </div>
-
-            <div class="subtask-stats">
-
-                <div class="subtask-stat">
-                    <span>Total Subtugas</span>
-                    <strong>{{ $totalSubtasks }}</strong>
+            <!-- KOLOM KIRI: DAFTAR TUGAS -->
+            <div>
+                <div class="section-intro">
+                    <h1>Daftar Tugas</h1>
+                    <p>Pantau seluruh tugas Anda, atau saring berdasarkan tenggat mendekat dan fokus utama.</p>
                 </div>
 
-                <div class="subtask-stat">
-                    <span>Sudah Selesai</span>
-                    <strong>{{ $completedSubtasks }}</strong>
+                <div class="task-toolbar">
+                    <div class="filter-pills">
+                        <button type="button" class="filter-pill active" data-filter="semua">Semua</button>
+                        <button type="button" class="filter-pill" data-filter="mendekat">Mendekati Tenggat</button>
+                        <button type="button" class="filter-pill" data-filter="penting">Fokus Utama</button>
+                        <button type="button" class="filter-pill" data-filter="terlambat">Terlambat</button>
+                    </div>
                 </div>
 
-                <div class="subtask-stat">
-                    <span>Belum Selesai</span>
-                    <strong>{{ $incompleteSubtasks }}</strong>
+                <div class="date-filter-banner" id="dateFilterBanner">
+                    <span id="dateFilterText">Menampilkan tugas untuk tanggal terpilih</span>
+                    <button type="button" id="clearDateFilter">Tampilkan Semua Tanggal</button>
                 </div>
 
-            </div>
-
-            <div class="subtask-progress-title">
-                <span>Penyelesaian Subtugas</span>
-                <span>{{ $subtaskPercentage }}%</span>
-            </div>
-
-            <div class="subtask-bar">
-                <div class="subtask-fill" style="width: {{ $subtaskPercentage }}%"></div>
-            </div>
-
-            @if($totalSubtasks == 0)
-                <p class="empty">
-                    Belum ada subtugas. Tambahkan subtugas melalui halaman Edit Tugas.
-                </p>
-            @endif
-
-        </section>
-
-        {{-- BAGIAN PRODUKTIVITAS 7 HARI SUDAH DIHAPUS --}}
-
-        <section class="reminder-section">
-
-            <h3>Pengingat Tenggat Tugas</h3>
-
-            <div class="reminder-grid">
-
-                <div class="reminder-card overdue">
-                    <h4>Tugas Terlambat</h4>
-                    <div class="count">{{ $terlambat }}</div>
-
-                    @forelse ($daftarTerlambat as $task)
-                        <div class="reminder-task">
-                            <strong>{{ $task->title }}</strong><br>
-                            Tenggat: {{ $task->due_date->format('d M Y') }}
+                <div class="task-card">
+                    <div class="task-card-header">
+                        <div class="task-card-title">
+                            <h3>Daftar Tugas</h3>
+                            <span class="task-count" id="visibleTaskCount">{{ $tasks->count() }} tugas</span>
                         </div>
-                    @empty
-                        <p class="reminder-empty">Tidak ada tugas terlambat.</p>
-                    @endforelse
-                </div>
+                        <a href="{{ route('tasks.index') }}" class="manage-link">Kelola Semua Tugas</a>
+                    </div>
 
-                <div class="reminder-card today">
-                    <h4>Tenggat Hari Ini</h4>
-                    <div class="count">{{ $jumlahHariIni }}</div>
+                    <div id="dashboardTaskList">
+                        @forelse ($tasks as $task)
+                            @php
+                                $isDone = $task->status === 'selesai';
+                                $isOverdue = $task->due_date && $task->due_date->isBefore(today()) && !$isDone;
+                                $isApproaching = !$isDone && $task->due_date && $task->due_date->gte(today()) && $task->due_date->lte(today()->addDays(3));
+                                $isImportant = !$isDone && $task->priority === 'tinggi';
+                                $dueDateIso = $task->due_date ? $task->due_date->format('Y-m-d') : '';
+                            @endphp
 
-                    @forelse ($daftarHariIni as $task)
-                        <div class="reminder-task">
-                            <strong>{{ $task->title }}</strong><br>
-                            Tenggat: {{ $task->due_date->format('d M Y') }}
-                        </div>
-                    @empty
-                        <p class="reminder-empty">Tidak ada tugas untuk hari ini.</p>
-                    @endforelse
-                </div>
+                            <div class="task-row"
+                                 data-status="{{ $task->status }}"
+                                 data-overdue="{{ $isOverdue ? '1' : '0' }}"
+                                 data-approaching="{{ ($isApproaching || $isOverdue) ? '1' : '0' }}"
+                                 data-important="{{ $isImportant ? '1' : '0' }}"
+                                 data-date="{{ $dueDateIso }}"
+                                 data-title="{{ strtolower($task->title) }}">
 
-                <div class="reminder-card tomorrow">
-                    <h4>Tenggat Besok</h4>
-                    <div class="count">{{ $jumlahBesok }}</div>
+                                <div class="task-row-body">
+                                    <a href="{{ route('tasks.edit', $task->id) }}" class="task-row-title {{ $isDone ? 'done' : '' }}">
+                                        {{ $task->title }}
+                                    </a>
 
-                    @forelse ($daftarBesok as $task)
-                        <div class="reminder-task">
-                            <strong>{{ $task->title }}</strong><br>
-                            Tenggat: {{ $task->due_date->format('d M Y') }}
-                        </div>
-                    @empty
-                        <p class="reminder-empty">Tidak ada tugas untuk besok.</p>
-                    @endforelse
-                </div>
+                                    <div class="task-row-meta">
+                                        @if ($isOverdue)
+                                            <span class="status-chip overdue">Terlambat</span>
+                                        @elseif ($isDone)
+                                            <span class="status-chip done">Selesai</span>
+                                        @elseif ($task->status === 'sedang_dikerjakan')
+                                            <span class="status-chip progress">Sedang Dikerjakan</span>
+                                        @else
+                                            <span class="status-chip">Belum Dimulai</span>
+                                        @endif
 
-            </div>
-        </section>
+                                        @if ($task->category)
+                                            <span class="status-chip" style="background:#f3f4f8;color:#4b516e;">{{ $task->category->name }}</span>
+                                        @endif
 
-        <section class="reminder-section">
-
-            <h3>Pengingat Tenggat Proyek</h3>
-
-            <div class="reminder-grid">
-
-                <div class="reminder-card overdue">
-                    <h4>Proyek Terlambat</h4>
-                    <div class="count">{{ $jumlahProyekTerlambat }}</div>
-
-                    @forelse ($daftarProyekTerlambat as $project)
-                        <div class="reminder-task">
-                            <a href="{{ route('projects.show', $project->id) }}">{{ $project->name }}</a><br>
-                            Tenggat: {{ $project->due_date->format('d M Y') }}
-                        </div>
-                    @empty
-                        <p class="reminder-empty">Tidak ada proyek terlambat.</p>
-                    @endforelse
-                </div>
-
-                <div class="reminder-card today">
-                    <h4>Proyek Tenggat Hari Ini</h4>
-                    <div class="count">{{ $jumlahProyekHariIni }}</div>
-
-                    @forelse ($daftarProyekHariIni as $project)
-                        <div class="reminder-task">
-                            <a href="{{ route('projects.show', $project->id) }}">{{ $project->name }}</a><br>
-                            Tenggat: {{ $project->due_date->format('d M Y') }}
-                        </div>
-                    @empty
-                        <p class="reminder-empty">Tidak ada proyek dengan tenggat hari ini.</p>
-                    @endforelse
-                </div>
-
-                <div class="reminder-card tomorrow">
-                    <h4>Proyek Tenggat Besok</h4>
-                    <div class="count">{{ $jumlahProyekBesok }}</div>
-
-                    @forelse ($daftarProyekBesok as $project)
-                        <div class="reminder-task">
-                            <a href="{{ route('projects.show', $project->id) }}">{{ $project->name }}</a><br>
-                            Tenggat: {{ $project->due_date->format('d M Y') }}
-                        </div>
-                    @empty
-                        <p class="reminder-empty">Tidak ada proyek dengan tenggat besok.</p>
-                    @endforelse
-                </div>
-
-            </div>
-        </section>
-
-        <section class="content-grid">
-
-            <div class="panel">
-
-                <div class="panel-header">
-                    <h3>Tugas Terbaru</h3>
-                    <a href="{{ route('tasks.index') }}">Lihat Semua</a>
-                </div>
-
-                @forelse ($tasks->take(4) as $task)
-
-                    @php
-                        $taskTotalSubtasks = $task->subtasks->count();
-
-                        $taskCompletedSubtasks = $task->subtasks
-                            ->where('is_completed', true)
-                            ->count();
-
-                        $taskSubtaskPercentage = $taskTotalSubtasks > 0
-                            ? round(($taskCompletedSubtasks / $taskTotalSubtasks) * 100)
-                            : 0;
-                    @endphp
-
-                    <div class="task">
-
-                        <input type="checkbox" disabled @checked($task->status === 'selesai')>
-
-                        <div class="task-info">
-
-                            <h4>{{ $task->title }}</h4>
-
-                            <p>
-                                @if ($task->status === 'selesai')
-                                    Selesai
-                                @elseif ($task->status === 'sedang_dikerjakan')
-                                    Sedang Dikerjakan
-                                @else
-                                    Belum Dimulai
-                                @endif
-
-                                ·
-
-                                {{ $task->due_date ? $task->due_date->format('d M Y') : 'Tanpa tenggat' }}
-                            </p>
-
-                            @if($taskTotalSubtasks > 0)
-                                <div class="task-subtask-progress">
-                                    <div class="subtask-bar">
-                                        <div class="subtask-fill"
-                                             style="width: {{ $taskSubtaskPercentage }}%">
-                                        </div>
+                                        <span>
+                                            {{ $task->due_date ? $task->due_date->format('d M Y') : 'Tanpa tenggat' }}
+                                            @if ($task->due_time)
+                                                · {{ $task->due_time }}
+                                            @endif
+                                        </span>
                                     </div>
-
-                                    <small>
-                                        Subtugas: {{ $taskCompletedSubtasks }}/{{ $taskTotalSubtasks }} selesai
-                                        ({{ $taskSubtaskPercentage }}%)
-                                    </small>
                                 </div>
-                            @endif
 
+                                @if ($task->priority === 'tinggi')
+                                    <span class="priority-badge">Fokus Utama</span>
+                                @elseif ($task->priority === 'sedang')
+                                    <span class="priority-badge medium">Sedang</span>
+                                @else
+                                    <span class="priority-badge low">Rendah</span>
+                                @endif
+                            </div>
+                        @empty
+                            <div class="empty-tasks">
+                                Belum ada tugas. Tambahkan tugas melalui <a href="{{ route('tasks.index', ['tab' => 'tambah']) }}" class="manage-link">Tugas Saya</a>.
+                            </div>
+                        @endforelse
+                    </div>
+
+                    <div class="empty-tasks" id="emptyFilteredTasks" style="display: none;">
+                        Tidak ada tugas yang cocok dengan filter atau tanggal yang dipilih.
+                    </div>
+                </div>
+            </div>
+
+            <!-- KOLOM KANAN: KALENDER & PRIORITAS -->
+            <aside class="side-column">
+
+                <div class="side-card">
+                    <div class="cal-header">
+                        <h3 id="calMonthYear"></h3>
+                        <div class="cal-nav">
+                            <button type="button" id="calPrev" aria-label="Bulan sebelumnya">&lsaquo;</button>
+                            <button type="button" id="calNext" aria-label="Bulan berikutnya">&rsaquo;</button>
                         </div>
-
-                        @if ($task->priority === 'tinggi')
-                            <span class="priority">Tinggi</span>
-                        @elseif ($task->priority === 'sedang')
-                            <span class="priority medium">Sedang</span>
-                        @else
-                            <span class="priority low">Rendah</span>
-                        @endif
-
                     </div>
 
-                @empty
-                    <p class="empty">
-                        Belum ada tugas. Yuk, tambahkan tugas pertamamu!
+                    <div class="cal-weekdays">
+                        <span>Sen</span>
+                        <span>Sel</span>
+                        <span>Rab</span>
+                        <span>Kam</span>
+                        <span>Jum</span>
+                        <span>Sab</span>
+                        <span>Min</span>
+                    </div>
+
+                    <div class="cal-days" id="calDays"></div>
+
+                    <p class="cal-hint" id="calHint">
+                        Pilih tanggal pada kalender untuk memfilter daftar tugas berdasarkan tenggat.
                     </p>
-                @endforelse
-
-                <a href="{{ route('tasks.index') }}" class="all-tasks">
-                    Kelola Semua Tugas
-                </a>
-
-            </div>
-
-            <div class="panel">
-
-                <div class="panel-header">
-                    <h3>Progres Tugas</h3>
-                    <span style="font-size:12px;color:#8792a4;">Keseluruhan</span>
                 </div>
 
-                <div class="progress-item">
-                    <div class="progress-info">
-                        <span>Tugas Selesai</span>
-                        <span>{{ $persenSelesai }}%</span>
+                @php
+                    $prioritasTugas = $tasks->filter(function ($task) {
+                        return $task->status !== 'selesai';
+                    })->take(4);
+                @endphp
+
+                <div class="side-card">
+                    <div class="side-card-head">
+                        <h3>Prioritas Aktif</h3>
+                        <span>{{ $belumSelesai }} aktif</span>
+                    </div>
+                    <p class="side-card-desc">
+                        Progres penyelesaian {{ $persenSelesai }}% · Tugas yang perlu segera diselesaikan.
+                    </p>
+                    <div style="height:6px;background:#eeedf8;border-radius:999px;overflow:hidden;margin-bottom:14px;">
+                        <div style="height:100%;width:{{ $persenSelesai }}%;background:linear-gradient(90deg,#6658c9,#4f8ceb);border-radius:999px;"></div>
                     </div>
 
-                    <div class="progress-bar">
-                        <div class="progress-fill" style="width: {{ $persenSelesai }}%"></div>
-                    </div>
+                    @forelse ($prioritasTugas as $item)
+                        <a href="{{ route('tasks.edit', $item->id) }}" class="focus-item">
+                            <span class="focus-item-title">{{ $item->title }}</span>
+                            <span class="focus-item-date">{{ $item->due_date ? $item->due_date->format('d M') : '-' }}</span>
+                        </a>
+                    @empty
+                        <p class="cal-hint" style="margin-top:0;padding-top:0;border-top:none;">
+                            Semua tugas sudah selesai!
+                        </p>
+                    @endforelse
                 </div>
 
-                <div class="progress-item">
-                    <div class="progress-info">
-                        <span>Sedang Dikerjakan</span>
-                        <span>{{ $persenDikerjakan }}%</span>
-                    </div>
-
-                    <div class="progress-bar">
-                        <div class="progress-fill green" style="width: {{ $persenDikerjakan }}%"></div>
-                    </div>
-                </div>
-
-                <div class="progress-item">
-                    <div class="progress-info">
-                        <span>Belum Dimulai</span>
-                        <span>{{ $persenBelumMulai }}%</span>
-                    </div>
-
-                    <div class="progress-bar">
-                        <div class="progress-fill orange" style="width: {{ $persenBelumMulai }}%"></div>
-                    </div>
-                </div>
-
-            </div>
+            </aside>
 
         </section>
 
     </main>
 </div>
+
+<script>
+    (function () {
+        const namaHari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        const namaBulan = [
+            'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+            'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ];
+
+        // 1. Tanggal real-time di topbar
+        const realtimeEl = document.getElementById('realtimeDateText');
+        function updateRealtimeDate() {
+            const now = new Date();
+            const teks = `${namaHari[now.getDay()]}, ${now.getDate()} ${namaBulan[now.getMonth()]} ${now.getFullYear()}`;
+            if (realtimeEl) realtimeEl.textContent = teks;
+        }
+        updateRealtimeDate();
+        setInterval(updateRealtimeDate, 30000);
+
+        // 2. Filter daftar tugas (tab, tanggal kalender)
+        const taskRows = Array.from(document.querySelectorAll('#dashboardTaskList .task-row'));
+        const filterButtons = Array.from(document.querySelectorAll('.filter-pill'));
+        const visibleCountEl = document.getElementById('visibleTaskCount');
+        const emptyFilteredEl = document.getElementById('emptyFilteredTasks');
+        const dateBannerEl = document.getElementById('dateFilterBanner');
+        const dateBannerTextEl = document.getElementById('dateFilterText');
+        const clearDateBtn = document.getElementById('clearDateFilter');
+
+        let activeFilter = 'semua';
+        let selectedDate = '';
+
+        const taskDatesSet = new Set(
+            @json($tasks->pluck('due_date')->filter()->map(fn($d) => $d->format('Y-m-d'))->values())
+        );
+
+        function applyFilters() {
+            let visible = 0;
+
+            taskRows.forEach(row => {
+                const isOverdue = row.dataset.overdue === '1';
+                const isApproaching = row.dataset.approaching === '1';
+                const isImportant = row.dataset.important === '1';
+                const date = row.dataset.date;
+
+                let matchStatus = true;
+                if (activeFilter === 'mendekat') matchStatus = isApproaching;
+                else if (activeFilter === 'penting') matchStatus = isImportant;
+                else if (activeFilter === 'terlambat') matchStatus = isOverdue;
+
+                const matchDate = !selectedDate || date === selectedDate;
+
+                const show = matchStatus && matchDate;
+                row.style.display = show ? 'flex' : 'none';
+                if (show) visible++;
+            });
+
+            if (visibleCountEl) visibleCountEl.textContent = `${visible} tugas`;
+            if (emptyFilteredEl) {
+                emptyFilteredEl.style.display = (taskRows.length > 0 && visible === 0) ? 'block' : 'none';
+            }
+
+            if (dateBannerEl && dateBannerTextEl) {
+                if (selectedDate) {
+                    const [y, m, d] = selectedDate.split('-');
+                    dateBannerTextEl.textContent = `Menampilkan tugas tenggat ${parseInt(d, 10)} ${namaBulan[parseInt(m, 10) - 1]} ${y}`;
+                    dateBannerEl.classList.add('show');
+                } else {
+                    dateBannerEl.classList.remove('show');
+                }
+            }
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', function () {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                activeFilter = this.dataset.filter;
+                applyFilters();
+            });
+        });
+
+        if (clearDateBtn) {
+            clearDateBtn.addEventListener('click', function () {
+                selectedDate = '';
+                renderCalendar();
+                applyFilters();
+            });
+        }
+
+        // 3. Kalender mini di samping
+        const today = new Date();
+        let viewYear = today.getFullYear();
+        let viewMonth = today.getMonth();
+
+        const calMonthYearEl = document.getElementById('calMonthYear');
+        const calDaysEl = document.getElementById('calDays');
+        const calPrevBtn = document.getElementById('calPrev');
+        const calNextBtn = document.getElementById('calNext');
+
+        function pad2(n) {
+            return String(n).padStart(2, '0');
+        }
+
+        function renderCalendar() {
+            if (!calMonthYearEl || !calDaysEl) return;
+
+            calMonthYearEl.textContent = `${namaBulan[viewMonth]} ${viewYear}`;
+            calDaysEl.innerHTML = '';
+
+            const firstDay = new Date(viewYear, viewMonth, 1).getDay(); // 0=Min .. 6=Sab
+            const startOffset = (firstDay + 6) % 7; // Senin = 0
+            const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+            for (let i = 0; i < startOffset; i++) {
+                const empty = document.createElement('span');
+                empty.className = 'cal-day empty-day';
+                calDaysEl.appendChild(empty);
+            }
+
+            const todayStr = `${today.getFullYear()}-${pad2(today.getMonth() + 1)}-${pad2(today.getDate())}`;
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${viewYear}-${pad2(viewMonth + 1)}-${pad2(day)}`;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'cal-day';
+                btn.textContent = day;
+
+                if (dateStr === todayStr) btn.classList.add('today');
+                if (dateStr === selectedDate) btn.classList.add('selected');
+                if (taskDatesSet.has(dateStr)) btn.classList.add('has-task');
+
+                btn.addEventListener('click', function () {
+                    selectedDate = (selectedDate === dateStr) ? '' : dateStr;
+                    renderCalendar();
+                    applyFilters();
+                });
+
+                calDaysEl.appendChild(btn);
+            }
+        }
+
+        if (calPrevBtn) {
+            calPrevBtn.addEventListener('click', function () {
+                viewMonth--;
+                if (viewMonth < 0) {
+                    viewMonth = 11;
+                    viewYear--;
+                }
+                renderCalendar();
+            });
+        }
+
+        if (calNextBtn) {
+            calNextBtn.addEventListener('click', function () {
+                viewMonth++;
+                if (viewMonth > 11) {
+                    viewMonth = 0;
+                    viewYear++;
+                }
+                renderCalendar();
+            });
+        }
+
+        renderCalendar();
+    })();
+</script>
 
 </body>
 </html>

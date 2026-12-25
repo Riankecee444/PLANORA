@@ -2,74 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use App\Notifications\DeadlineReminder;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class TaskController extends Controller
 {
     public function index(Request $request)
     {
-        $query = auth()->user()->tasks()->with('project');
+        $user = auth()->user();
 
-        if ($request->filled('search')) {
-            $query->where('title', 'like', '%' . $request->search . '%');
-        }
+        NotificationController::syncDeadlineReminders($user);
 
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
-        }
+        $tasks = $user->tasks()->with(['category', 'subtasks'])->latest()->get();
+        $categories = $user->categories()->orderBy('id')->get();
 
-        if ($request->filled('priority')) {
-            $query->where('priority', $request->priority);
-        }
-
-        if ($request->filled('project_id')) {
-            if ($request->project_id === 'tanpa_proyek') {
-                $query->whereNull('project_id');
-            } else {
-                $query->where('project_id', $request->project_id);
-            }
-        }
-
-        switch ($request->input('sort', 'terbaru')) {
-            case 'tenggat_terdekat':
-                $query->orderByRaw('due_date IS NULL ASC')
-                    ->orderBy('due_date', 'asc');
-                break;
-
-            case 'tenggat_terjauh':
-                $query->orderByRaw('due_date IS NULL ASC')
-                    ->orderBy('due_date', 'desc');
-                break;
-
-            case 'prioritas_tinggi':
-                $query->orderByRaw("
-                    CASE priority
-                        WHEN 'tinggi' THEN 1
-                        WHEN 'sedang' THEN 2
-                        WHEN 'rendah' THEN 3
-                    END
-                ");
-                break;
-
-            case 'prioritas_rendah':
-                $query->orderByRaw("
-                    CASE priority
-                        WHEN 'rendah' THEN 1
-                        WHEN 'sedang' THEN 2
-                        WHEN 'tinggi' THEN 3
-                    END
-                ");
-                break;
-
-            default:
-                $query->latest();
-                break;
-        }
-
-        $tasks = $query->get();
-        $projects = auth()->user()->projects()->latest()->get();
-
-        return view('tasks.index', compact('tasks', 'projects'));
+        return view('tasks.index', compact('tasks', 'categories'));
     }
 
     public function store(Request $request)
@@ -78,15 +26,37 @@ class TaskController extends Controller
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
             'due_date' => 'nullable|date',
-            'priority' => 'required|in:rendah,sedang,tinggi',
-            'project_id' => 'nullable|exists:projects,id',
+            'due_time' => 'nullable|string|max:10',
+            'category_id' => 'nullable|exists:categories,id',
+            'priority' => 'nullable|in:rendah,sedang,tinggi',
+            'is_focus' => 'nullable|boolean',
         ]);
 
-        if (!empty($validated['project_id'])) {
-            auth()->user()->projects()->findOrFail($validated['project_id']);
+        if (!empty($validated['category_id'])) {
+            auth()->user()->categories()->findOrFail($validated['category_id']);
         }
 
-        $task = auth()->user()->tasks()->create($validated);
+        $isWithinThreeDays = false;
+        if (!empty($validated['due_date'])) {
+            $deadline = !empty($validated['due_time'])
+                ? Carbon::parse($validated['due_date'] . ' ' . $validated['due_time'])
+                : Carbon::parse($validated['due_date'])->endOfDay();
+
+            $isWithinThreeDays = $deadline->lte(now()->addDays(3));
+        }
+
+        $priority = ($request->boolean('is_focus') || $isWithinThreeDays)
+            ? 'tinggi'
+            : ($validated['priority'] ?? 'sedang');
+
+        $task = auth()->user()->tasks()->create([
+            'title' => $validated['title'],
+            'description' => $validated['description'] ?? null,
+            'due_date' => $validated['due_date'] ?? null,
+            'due_time' => $validated['due_time'] ?? null,
+            'category_id' => $validated['category_id'] ?? null,
+            'priority' => $priority,
+        ]);
 
         auth()->user()->activityLogs()->create([
             'activity_type' => 'dibuat',
@@ -95,10 +65,12 @@ class TaskController extends Controller
             'related_id' => $task->id,
         ]);
 
-        if (!empty($validated['project_id'])) {
-            return redirect()->route('projects.show', $validated['project_id'])
-                ->with('success', 'Tugas berhasil ditambahkan!');
-        }
+        auth()->user()->notify(new DeadlineReminder(
+            'Tugas Baru Ditambahkan',
+            'Tugas "' . $task->title . '" berhasil ditambahkan' . ($isWithinThreeDays ? ' dan otomatis masuk Fokus Utama (tenggat ≤ H-3).' : '.'),
+            'dibuat',
+            route('tasks.edit', $task->id)
+        ));
 
         return redirect()->route('tasks.index')
             ->with('success', 'Tugas berhasil ditambahkan!');
@@ -110,9 +82,10 @@ class TaskController extends Controller
             ->with('subtasks')
             ->findOrFail($id);
 
-        $projects = auth()->user()->projects()->latest()->get();
+        $categories = auth()->user()->categories()->orderBy('id')->get();
+        $projects = collect();
 
-        return view('tasks.edit', compact('task', 'projects'));
+        return view('tasks.edit', compact('task', 'categories', 'projects'));
     }
 
     public function update(Request $request, $id)
@@ -123,30 +96,38 @@ class TaskController extends Controller
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
             'due_date' => 'nullable|date',
+            'due_time' => 'nullable|string|max:10',
+            'category_id' => 'nullable|exists:categories,id',
             'priority' => 'required|in:rendah,sedang,tinggi',
             'status' => 'required|in:belum_mulai,sedang_dikerjakan,selesai',
-            'project_id' => 'nullable|exists:projects,id',
-            'return_project_id' => 'nullable|integer',
         ]);
 
-        if (!empty($validated['project_id'])) {
-            auth()->user()->projects()->findOrFail($validated['project_id']);
+        if (!empty($validated['category_id'])) {
+            auth()->user()->categories()->findOrFail($validated['category_id']);
         }
 
-        $returnProject = null;
+        $autoPromotedFocus = false;
+        $priority = $validated['priority'];
 
-        if (!empty($validated['return_project_id'])) {
-            $returnProject = auth()->user()->projects()
-                ->findOrFail($validated['return_project_id']);
+        if ($validated['status'] !== 'selesai' && !empty($validated['due_date'])) {
+            $deadline = !empty($validated['due_time'])
+                ? Carbon::parse($validated['due_date'] . ' ' . $validated['due_time'])
+                : Carbon::parse($validated['due_date'])->endOfDay();
+
+            if ($deadline->lte(now()->addDays(3)) && $priority !== 'tinggi') {
+                $priority = 'tinggi';
+                $autoPromotedFocus = true;
+            }
         }
 
         $task->update([
             'title' => $validated['title'],
             'description' => $validated['description'],
             'due_date' => $validated['due_date'],
-            'priority' => $validated['priority'],
+            'due_time' => $validated['due_time'] ?? null,
+            'category_id' => $validated['category_id'] ?? null,
+            'priority' => $priority,
             'status' => $validated['status'],
-            'project_id' => $validated['project_id'] ?? null,
         ]);
 
         auth()->user()->activityLogs()->create([
@@ -156,10 +137,12 @@ class TaskController extends Controller
             'related_id' => $task->id,
         ]);
 
-        if ($returnProject) {
-            return redirect()->route('projects.show', $returnProject->id)
-                ->with('success', 'Tugas berhasil diperbarui!');
-        }
+        auth()->user()->notify(new DeadlineReminder(
+            'Tugas Diperbarui',
+            'Tugas "' . $task->title . '" telah diperbarui' . ($autoPromotedFocus ? ' dan otomatis masuk Fokus Utama (tenggat ≤ H-3).' : '.'),
+            'diperbarui',
+            route('tasks.edit', $task->id)
+        ));
 
         return redirect()->route('tasks.index')
             ->with('success', 'Tugas berhasil diperbarui!');
@@ -171,19 +154,7 @@ class TaskController extends Controller
 
         $validated = $request->validate([
             'status' => 'required|in:belum_mulai,sedang_dikerjakan,selesai',
-            'return_project_id' => 'nullable|integer',
         ]);
-
-        $returnProject = null;
-
-        if (!empty($validated['return_project_id'])) {
-            $returnProject = auth()->user()->projects()
-                ->findOrFail($validated['return_project_id']);
-
-            if ($task->project_id != $returnProject->id) {
-                abort(403);
-            }
-        }
 
         $task->update([
             'status' => $validated['status'],
@@ -200,20 +171,26 @@ class TaskController extends Controller
             'related_id' => $task->id,
         ]);
 
-        if ($returnProject) {
-            return redirect()->route('projects.show', $returnProject->id)
-                ->with('success', 'Status tugas berhasil diperbarui!');
-        }
+        $statusLabels = [
+            'belum_mulai' => 'Belum Dimulai',
+            'sedang_dikerjakan' => 'Sedang Dikerjakan',
+            'selesai' => 'Selesai',
+        ];
 
-        return redirect()->route('tasks.index')
-            ->with('success', 'Status tugas berhasil diperbarui!');
+        auth()->user()->notify(new DeadlineReminder(
+            $validated['status'] === 'selesai' ? 'Tugas Diselesaikan' : 'Status Tugas Diperbarui',
+            'Status tugas "' . $task->title . '" diubah menjadi ' . ($statusLabels[$validated['status']] ?? $validated['status']) . '.',
+            'diperbarui',
+            route('tasks.edit', $task->id)
+        ));
+
+        return back()->with('success', 'Status tugas berhasil diperbarui!');
     }
 
-    public function destroy(Request $request, $id)
+    public function destroy($id)
     {
         $task = auth()->user()->tasks()->findOrFail($id);
 
-        $returnProjectId = $request->input('return_project_id');
         $taskTitle = $task->title;
         $taskId = $task->id;
 
@@ -225,14 +202,6 @@ class TaskController extends Controller
         ]);
 
         $task->delete();
-
-        if ($returnProjectId) {
-            $project = auth()->user()->projects()
-                ->findOrFail($returnProjectId);
-
-            return redirect()->route('projects.show', $project->id)
-                ->with('success', 'Tugas berhasil dihapus!');
-        }
 
         return redirect()->route('tasks.index')
             ->with('success', 'Tugas berhasil dihapus!');

@@ -11,9 +11,13 @@ class ActivityLogController extends Controller
         $activities = auth()->user()
             ->activityLogs()
             ->latest()
-            ->paginate(15);
+            ->get();
 
-        return view('activity-logs.index', compact('activities'));
+        $groupedActivities = $activities->groupBy(function ($item) {
+            return $item->created_at->format('Y-m-d');
+        });
+
+        return view('activity-logs.index', compact('activities', 'groupedActivities'));
     }
 
     public function store($type, $description, $relatedType = null, $relatedId = null)
@@ -25,5 +29,22 @@ class ActivityLogController extends Controller
             'related_type' => $relatedType,
             'related_id' => $relatedId,
         ]);
+    }
+
+    public function destroy($id)
+    {
+        $activity = auth()->user()->activityLogs()->findOrFail($id);
+        $activity->delete();
+
+        return redirect()->route('activity-logs.index')
+            ->with('success', 'Riwayat aktivitas berhasil dihapus.');
+    }
+
+    public function clear()
+    {
+        auth()->user()->activityLogs()->delete();
+
+        return redirect()->route('activity-logs.index')
+            ->with('success', 'Seluruh riwayat aktivitas berhasil dikosongkan.');
     }
 }
