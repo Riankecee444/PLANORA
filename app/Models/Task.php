@@ -10,10 +10,12 @@ class Task extends Model
 {
     protected $fillable = [
         'user_id',
+        'category_id',
         'project_id',
         'title',
         'description',
         'due_date',
+        'due_time',
         'priority',
         'status',
     ];
@@ -28,6 +30,11 @@ class Task extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class);
     }
 
     public function project(): BelongsTo

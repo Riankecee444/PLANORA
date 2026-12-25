@@ -2,8 +2,7 @@
 <?php
 
 use App\Http\Controllers\TaskController;
-use App\Http\Controllers\CalendarController;
-use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SearchController;
@@ -19,7 +18,9 @@ Route::get('/dashboard', function () {
 
     $user = auth()->user();
 
-    $tasks = $user->tasks()->latest()->get();
+    NotificationController::syncDeadlineReminders($user);
+
+    $tasks = $user->tasks()->with('category')->latest()->get();
 
     // STATISTIK TUGAS
     $totalTugas = $tasks->count();
@@ -84,30 +85,22 @@ Route::get('/dashboard', function () {
         ];
     });
 
-    // PENGINGAT TENGGAT PROYEK
-    $projects = $user->projects()
-        ->whereNotNull('due_date')
-        ->where('status', '!=', 'selesai')
-        ->get();
+    $tugasMendesak = $tasks->filter(function ($task) {
+        if ($task->status === 'selesai') {
+            return false;
+        }
 
-    $daftarProyekTerlambat = $projects->filter(function ($project) {
-        return $project->due_date->isBefore(today());
-    });
+        $mendekati = $task->due_date && $task->due_date->lte(today()->addDays(3));
+        $penting = $task->priority === 'tinggi';
 
-    $daftarProyekHariIni = $projects->filter(function ($project) {
-        return $project->due_date->isSameDay(today());
-    });
-
-    $daftarProyekBesok = $projects->filter(function ($project) {
-        return $project->due_date->isSameDay(today()->addDay());
-    });
-
-    $jumlahProyekTerlambat = $daftarProyekTerlambat->count();
-    $jumlahProyekHariIni = $daftarProyekHariIni->count();
-    $jumlahProyekBesok = $daftarProyekBesok->count();
+        return $mendekati || $penting;
+    })->sortBy(function ($task) {
+        return $task->due_date ? $task->due_date->timestamp : PHP_INT_MAX;
+    })->values();
 
     return view('planora', compact(
         'tasks',
+        'tugasMendesak',
         'totalTugas',
         'tugasSelesai',
         'sedangDikerjakan',
@@ -123,14 +116,7 @@ Route::get('/dashboard', function () {
         'persenDikerjakan',
         'persenBelumMulai',
         'persenBelumSelesai',
-        'grafikProduktivitas',
-        'projects',
-        'daftarProyekTerlambat',
-        'daftarProyekHariIni',
-        'daftarProyekBesok',
-        'jumlahProyekTerlambat',
-        'jumlahProyekHariIni',
-        'jumlahProyekBesok'
+        'grafikProduktivitas'
     ));
 
 })->middleware(['auth'])->name('dashboard');
@@ -152,35 +138,16 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/search', [SearchController::class, 'index'])
         ->name('search.index');
 
-    // KALENDER
-    Route::get('/calendar', [CalendarController::class, 'index'])
-        ->name('calendar.index');
-
-    // PROYEK
-    Route::get('/projects', [ProjectController::class, 'index'])
-        ->name('projects.index');
-
-    Route::get('/projects/create', [ProjectController::class, 'create'])
-        ->name('projects.create');
-
-    Route::post('/projects', [ProjectController::class, 'store'])
-        ->name('projects.store');
-
-    Route::get('/projects/{id}', [ProjectController::class, 'show'])
-        ->name('projects.show');
-
-    Route::get('/projects/{id}/edit', [ProjectController::class, 'edit'])
-        ->name('projects.edit');
-
-    Route::put('/projects/{id}', [ProjectController::class, 'update'])
-        ->name('projects.update');
-
-    Route::delete('/projects/{id}', [ProjectController::class, 'destroy'])
-        ->name('projects.destroy');
-
     // TUGAS
     Route::get('/tasks', [TaskController::class, 'index'])
         ->name('tasks.index');
+
+    // KATEGORI TUGAS
+    Route::post('/categories', [CategoryController::class, 'store'])
+        ->name('categories.store');
+
+    Route::delete('/categories/{id}', [CategoryController::class, 'destroy'])
+        ->name('categories.destroy');
 
     Route::post('/tasks', [TaskController::class, 'store'])
         ->name('tasks.store');
@@ -201,6 +168,9 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/tasks/{taskId}/subtasks', [SubtaskController::class, 'store'])
         ->name('subtasks.store');
 
+    Route::patch('/tasks/{taskId}/subtasks/sync', [SubtaskController::class, 'sync'])
+        ->name('subtasks.sync');
+
     Route::patch('/subtasks/{id}', [SubtaskController::class, 'update'])
         ->name('subtasks.update');
 
@@ -210,6 +180,12 @@ Route::middleware(['auth'])->group(function () {
     // RIWAYAT AKTIVITAS
     Route::get('/activity-logs', [ActivityLogController::class, 'index'])
         ->name('activity-logs.index');
+
+    Route::delete('/activity-logs/clear', [ActivityLogController::class, 'clear'])
+        ->name('activity-logs.clear');
+
+    Route::delete('/activity-logs/{id}', [ActivityLogController::class, 'destroy'])
+        ->name('activity-logs.destroy');
 
     // NOTIFIKASI
     Route::get('/notifications', [NotificationController::class, 'index'])

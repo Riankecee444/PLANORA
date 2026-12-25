@@ -15,7 +15,7 @@
         body {
             margin: 0;
             min-height: 100vh;
-            padding: 40px 20px;
+            padding: 0;
             color: #292b45;
             background:
                 radial-gradient(circle at top left, rgba(177,164,255,.28), transparent 35%),
@@ -158,82 +158,89 @@
         }
 
         .subtask-section h2 {
-            font-size: 19px;
-            margin: 0 0 8px;
-            color: #41415f;
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0 0 4px;
+            color: #1f243d;
         }
 
         .subtask-description {
-            font-size: 13px;
-            color: #8989a0;
-            margin: 0 0 20px;
-            line-height: 1.6;
+            font-size: 12px;
+            color: #7d839b;
+            margin: 0 0 14px;
+            line-height: 1.5;
         }
 
         .progress-info {
             display: flex;
             justify-content: space-between;
-            font-size: 13px;
-            color: #77778f;
-            margin: 15px 0 9px;
+            font-size: 12px;
+            color: #7d839b;
+            margin: 10px 0 6px;
         }
 
         .progress-info strong {
-            color: #7668d8;
+            color: #6658c9;
         }
 
         .progress-bar {
-            height: 10px;
+            height: 6px;
             background: #eeedf8;
-            border-radius: 20px;
+            border-radius: 999px;
             overflow: hidden;
-            margin-bottom: 24px;
+            margin-bottom: 16px;
         }
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #a18df3, #7165d8);
-            border-radius: 20px;
-            transition: width .3s;
+            background: #6658c9;
+            border-radius: 999px;
+            transition: width .25s ease;
         }
 
         .subtask-form {
             display: flex;
-            gap: 10px;
-            align-items: flex-start;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 14px;
         }
 
         .subtask-form input {
             flex: 1;
             min-width: 0;
+            margin-bottom: 0;
+            padding: 10px 13px;
+            font-size: 13px;
         }
 
         .subtask-form button {
             white-space: nowrap;
+            padding: 10px 16px;
+            font-size: 13px;
         }
 
         .subtask-item {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            padding: 15px;
-            background: rgba(248,248,255,.9);
-            border: 1px solid #ecebfa;
-            border-radius: 13px;
-            margin-bottom: 11px;
-            transition: .2s;
+            gap: 10px;
+            padding: 10px 12px;
+            background: #fafbfe;
+            border: 1px solid #eceef6;
+            border-radius: 9px;
+            margin-bottom: 8px;
+            transition: background-color .15s, border-color .15s;
         }
 
         .subtask-item:hover {
-            background: #f3f1ff;
-            border-color: #ded9fa;
+            background: #f4f3fd;
+            border-color: #dcd6f8;
         }
 
         .subtask-left {
             display: flex;
             align-items: center;
-            gap: 11px;
+            gap: 10px;
             min-width: 0;
         }
 
@@ -243,45 +250,48 @@
         }
 
         .subtask-left input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
+            width: 16px;
+            height: 16px;
             margin: 0;
-            accent-color: #7668d8;
+            accent-color: #6658c9;
             cursor: pointer;
         }
 
         .subtask-title {
             font-size: 13px;
             overflow-wrap: anywhere;
-            color: #555570;
+            color: #2c314d;
         }
 
         .completed {
             text-decoration: line-through;
-            color: #aaa;
+            color: #9ba1b6;
         }
 
         .delete-button {
-            background: #fff0f1;
-            color: #dc555e;
-            padding: 8px 13px;
-            font-size: 11px;
+            background: transparent;
+            color: #9ba1b6;
+            padding: 4px 8px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 6px;
             box-shadow: none;
         }
 
         .delete-button:hover {
-            background: #ffe0e3;
+            background: #fdeff1;
+            color: #c24b5a;
             box-shadow: none;
         }
 
         .empty {
-            color: #9999ad;
-            font-size: 13px;
-            padding: 20px;
+            color: #8f95ab;
+            font-size: 12px;
+            padding: 14px;
             text-align: center;
-            background: #fafaff;
-            border: 1px dashed #deddf0;
-            border-radius: 12px;
+            background: #fafbfe;
+            border: 1px dashed #e2e4f0;
+            border-radius: 9px;
         }
 
         .main-submit {
@@ -290,10 +300,6 @@
         }
 
         @media (max-width: 600px) {
-            body {
-                padding: 20px 12px;
-            }
-
             .container {
                 padding: 23px 18px;
                 border-radius: 17px;
@@ -321,6 +327,9 @@
 </head>
 
 <body>
+<div class="planora-layout">
+    @include('layouts.sidebar')
+    <main class="planora-main">
 
 <div class="container">
 
@@ -328,10 +337,6 @@
         <h1>Edit Tugas</h1>
         <p>Kelola informasi tugas dan pantau progres pekerjaan Anda.</p>
     </div>
-
-    @if(session('success'))
-        <div class="success">{{ session('success') }}</div>
-    @endif
 
     <h2 class="section-title">Informasi Tugas</h2>
 
@@ -357,14 +362,29 @@
         <label>Deskripsi</label>
         <textarea name="description" rows="4">{{ old('description', $task->description) }}</textarea>
 
-        <label>Tanggal Tenggat</label>
-        <input type="date"
-               name="due_date"
-               value="{{ old('due_date', $task->due_date ? $task->due_date->format('Y-m-d') : '') }}">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+            <div>
+                <label>Tanggal Tenggat</label>
+                <input type="date"
+                       name="due_date"
+                       value="{{ old('due_date', $task->due_date ? $task->due_date->format('Y-m-d') : '') }}">
 
-        @error('due_date')
-            <div class="error">{{ $message }}</div>
-        @enderror
+                @error('due_date')
+                    <div class="error">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div>
+                <label>Jam Tenggat</label>
+                <input type="time"
+                       name="due_time"
+                       value="{{ old('due_time', $task->due_time) }}">
+
+                @error('due_time')
+                    <div class="error">{{ $message }}</div>
+                @enderror
+            </div>
+        </div>
 
         <label>Prioritas</label>
         <select name="priority" required>
@@ -373,19 +393,19 @@
             <option value="tinggi" {{ old('priority', $task->priority) == 'tinggi' ? 'selected' : '' }}>Tinggi</option>
         </select>
 
-        <label>Masukkan ke Proyek</label>
-        <select name="project_id">
-            <option value="">Tanpa Proyek</option>
+        <label>Kategori Tugas</label>
+        <select name="category_id">
+            <option value="">Tanpa Kategori</option>
 
-            @foreach($projects as $project)
-                <option value="{{ $project->id }}"
-                    {{ old('project_id', $task->project_id) == $project->id ? 'selected' : '' }}>
-                    {{ $project->name }}
+            @foreach($categories as $category)
+                <option value="{{ $category->id }}"
+                    {{ old('category_id', $task->category_id) == $category->id ? 'selected' : '' }}>
+                    {{ $category->name }}
                 </option>
             @endforeach
         </select>
 
-        @error('project_id')
+        @error('category_id')
             <div class="error">{{ $message }}</div>
         @enderror
 
@@ -418,11 +438,11 @@
 
         <div class="progress-info">
             <span>Progres Subtugas</span>
-            <strong>{{ $subtaskProgress }}%</strong>
+            <strong id="subtaskProgressText">{{ $subtaskProgress }}%</strong>
         </div>
 
         <div class="progress-bar">
-            <div class="progress-fill" style="width: {{ $subtaskProgress }}%"></div>
+            <div class="progress-fill" id="subtaskProgressBar" style="width: {{ $subtaskProgress }}%"></div>
         </div>
 
         <form action="{{ route('subtasks.store', $task->id) }}"
@@ -443,66 +463,101 @@
             <div class="error">{{ $message }}</div>
         @enderror
 
-        @forelse($task->subtasks as $subtask)
+        @if($task->subtasks->isNotEmpty())
+            <form action="{{ route('subtasks.sync', $task->id) }}" method="POST" id="subtaskSyncForm">
+                @csrf
+                @method('PATCH')
 
-            <div class="subtask-item">
+                @foreach($task->subtasks as $subtask)
+                    <div class="subtask-item">
+                        <div class="subtask-left">
+                            <input type="checkbox"
+                                   class="subtask-checkbox"
+                                   name="completed_subtasks[]"
+                                   value="{{ $subtask->id }}"
+                                   {{ $subtask->is_completed ? 'checked' : '' }}>
 
-                <div class="subtask-left">
+                            <span class="subtask-title {{ $subtask->is_completed ? 'completed' : '' }}">
+                                {{ $subtask->title }}
+                            </span>
+                        </div>
 
-                    <form action="{{ route('subtasks.update', $subtask->id) }}"
-                          method="POST">
+                        <button type="submit"
+                                form="delete-subtask-{{ $subtask->id }}"
+                                class="delete-button">
+                            Hapus
+                        </button>
+                    </div>
+                @endforeach
 
-                        @csrf
-                        @method('PATCH')
-
-                        <input type="checkbox"
-                               {{ $subtask->is_completed ? 'checked' : '' }}
-                               onchange="this.form.submit()">
-
-                    </form>
-
-                    <span class="subtask-title {{ $subtask->is_completed ? 'completed' : '' }}">
-                        {{ $subtask->title }}
-                    </span>
-
+                <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+                    <button type="submit" style="padding:10px 18px; font-size:13px;">Simpan Subtugas</button>
                 </div>
+            </form>
 
-                <form action="{{ route('subtasks.destroy', $subtask->id) }}"
+            @foreach($task->subtasks as $subtask)
+                <form id="delete-subtask-{{ $subtask->id }}"
+                      action="{{ route('subtasks.destroy', $subtask->id) }}"
                       method="POST"
-                      onsubmit="return confirm('Yakin ingin menghapus subtugas ini?')">
-
+                      data-confirm="Yakin ingin menghapus subtugas ini?"
+                      style="display:none;">
                     @csrf
                     @method('DELETE')
-
-                    <button type="submit" class="delete-button">
-                        Hapus
-                    </button>
-
                 </form>
-
-            </div>
-
-        @empty
-
+            @endforeach
+        @else
             <div class="empty">
                 Belum ada subtugas. Tambahkan subtugas pertamamu!
             </div>
-
-        @endforelse
+        @endif
 
     </div>
 
-    @if(request('return_project_id'))
-        <a href="{{ route('projects.show', request('return_project_id')) }}" class="back">
-            Kembali ke Detail Proyek
-        </a>
-    @else
-        <a href="{{ route('tasks.index') }}" class="back">
-            Kembali ke Tugas Saya
-        </a>
-    @endif
-
 </div>
 
+    </main>
+</div>
+
+<script>
+    (function () {
+        const storageKey = 'planora_edit_scroll_y';
+        const savedY = sessionStorage.getItem(storageKey);
+
+        if (savedY !== null) {
+            sessionStorage.removeItem(storageKey);
+            window.scrollTo(0, parseInt(savedY, 10));
+        }
+
+        const subtaskSection = document.querySelector('.subtask-section');
+        if (subtaskSection) {
+            subtaskSection.querySelectorAll('form').forEach(function (form) {
+                form.addEventListener('submit', function () {
+                    sessionStorage.setItem(storageKey, String(window.scrollY));
+                });
+            });
+
+            const checkboxes = Array.from(subtaskSection.querySelectorAll('.subtask-checkbox'));
+            const progressText = document.getElementById('subtaskProgressText');
+            const progressBar = document.getElementById('subtaskProgressBar');
+
+            checkboxes.forEach(function (cb) {
+                cb.addEventListener('change', function () {
+                    const row = this.closest('.subtask-item');
+                    const title = row ? row.querySelector('.subtask-title') : null;
+                    if (title) {
+                        title.classList.toggle('completed', this.checked);
+                    }
+
+                    const total = checkboxes.length;
+                    const done = checkboxes.filter(c => c.checked).length;
+                    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+                    if (progressText) progressText.textContent = pct + '%';
+                    if (progressBar) progressBar.style.width = pct + '%';
+                });
+            });
+        }
+    })();
+</script>
 </body>
 </html>
